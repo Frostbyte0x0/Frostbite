@@ -366,10 +366,12 @@ public class BlockRegistry {
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_leaves")))));
     public static final DeferredBlock<Block> LAVENDER_BERRIES = registerFoodBlock("lavender_berries",
             () -> new LavenderBerriesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES)
+                    .lightLevel(CaveVines.emission(10))
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_berries")))),
             FoodRegistry.LAVENDER_BERRIES);
     public static final DeferredBlock<Block> LAVENDER_BERRIES_PLANT = BLOCKS.register("lavender_berries_plant",
             () -> new LavenderBerriesPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES_PLANT)
+                    .lightLevel(CaveVines.emission(10))
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_berries_plant")))));
     public static final DeferredBlock<Block> LAVENDER_SAPLING = registerBlock("lavender_sapling",
             () -> new SaplingBlock(TreeGrowers.LAVENDER, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).noCollision()
