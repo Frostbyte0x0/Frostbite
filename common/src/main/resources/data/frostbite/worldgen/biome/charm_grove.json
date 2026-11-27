@@ -7,7 +7,7 @@
   "downfall": 0.5,
   "effects": {
     "fog_color": 8289748,
-    "foliage_color": 2521660,
+    "foliage_color": 8828803,
     "grass_color": 8828803,
     "mood_sound": {
       "block_search_extent": 8,
@@ -23,7 +23,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "frostbite:obsidian_lake_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -37,34 +37,25 @@
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
-      "minecraft:ore_granite_upper",
+      "frostbite:ore_granite_upper",
       "minecraft:ore_granite_lower",
       "minecraft:ore_diorite_upper",
       "minecraft:ore_diorite_lower",
       "minecraft:ore_andesite_upper",
       "minecraft:ore_andesite_lower",
       "minecraft:ore_tuff",
-      "minecraft:ore_coal_upper",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_upper",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_medium",
-      "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
       "minecraft:disk_gravel",
-      "minecraft:ore_emerald"
+      "frostbite:ore_iron",
+      "frostbite:ore_gold",
+      "frostbite:ore_lapis",
+      "frostbite:ore_redstone",
+      "frostbite:ore_copper",
+      "frostbite:ore_diamond",
+      "frostbite:ore_emerald",
+      "frostbite:ore_crystallite"
     ],
     [],
     [
@@ -76,11 +67,12 @@
       "frostbite:trees_lavender",
       "frostbite:trees_charm",
       "frostbite:charm_foliage",
+      "minecraft:patch_leaf_litter",
       "frostbite:fallen_logs",
       "frostbite:moss_patches",
       "frostbite:ice_patches",
       "frostbite:dripleaf_patches",
-      "minecraft:forest_rock",
+      "frostbite:boulders",
       "minecraft:flower_default",
       "minecraft:patch_grass_taiga",
       "minecraft:patch_tall_grass",
@@ -89,7 +81,7 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_taiga",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin",
+      "frostbite:smooth_basalt_patches",
       "minecraft:seagrass_deep",
       "minecraft:kelp_cold"
     ],
