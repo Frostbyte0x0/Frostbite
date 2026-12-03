@@ -40,12 +40,12 @@ public class LavenderBerriesDecorator extends TreeDecorator {
             }
 
             context.setBlock(pos, BlockRegistry.LAVENDER_BERRIES.get().defaultBlockState()
-                    .setValue(LavenderBerries.BERRIES, false));
+                    .setValue(LavenderBerries.BERRIES, random.nextFloat() < 0.3f));
             pos = pos.below();
 
             for (int length = 0; length < 4 && context.isAir(pos); length++) {
                 context.setBlock(pos, BlockRegistry.LAVENDER_BERRIES_PLANT.get().defaultBlockState()
-                        .setValue(LavenderBerries.BERRIES, false));
+                        .setValue(LavenderBerries.BERRIES, random.nextFloat() < 0.3f));
                 pos = pos.below();
             }
         });
