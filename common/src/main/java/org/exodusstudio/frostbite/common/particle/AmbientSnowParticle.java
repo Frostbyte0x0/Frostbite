@@ -11,7 +11,7 @@ import net.minecraft.util.RandomSource;
 public class AmbientSnowParticle extends BaseAshSmokeParticle {
     public AmbientSnowParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, float quadSizeMultiplier, SpriteSet sprites) {
         super(level, x, y, z, 1, 1, 1, xSpeed, ySpeed, zSpeed,
-                quadSizeMultiplier, sprites, 0.0F, 40, 0.0125F, false);
+                quadSizeMultiplier, sprites, 0.0F, 40, 0.0125F, true);
         this.rCol = (float) ARGB.red(12235202) / 255.0F;
         this.gCol = (float) ARGB.green(12235202) / 255.0F;
         this.bCol = (float) ARGB.blue(12235202) / 255.0F;

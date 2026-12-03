@@ -23,7 +23,6 @@
     "ServerPlayerMixin"
   ],
   "client": [
-    "CameraMixin",
     "CreativeModeInventoryScreenMixin",
     "EntityRendererMixin",
     "EntityRenderStateMixin",

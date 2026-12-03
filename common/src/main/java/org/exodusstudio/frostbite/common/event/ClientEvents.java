@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.datafixers.util.Either;
 import dev.architectury.event.EventResult;
 import dev.architectury.event.events.client.ClientGuiEvent;
+import dev.architectury.event.events.client.ClientLifecycleEvent;
 import dev.architectury.event.events.client.ClientRawInputEvent;
 import dev.architectury.event.events.client.ClientTickEvent;
 import dev.architectury.event.events.client.ClientTooltipEvent;
@@ -71,7 +72,6 @@ import org.exodusstudio.frostbite.common.network.StaffPayload;
 import org.exodusstudio.frostbite.common.particle.options.TextParticleOption;
 import org.exodusstudio.frostbite.common.registry.*;
 import org.exodusstudio.frostbite.common.util.PercentageAttribute;
-import org.exodusstudio.frostbite.common.util.ScreenShakeHandler;
 import org.exodusstudio.frostbite.common.util.Util;
 import org.exodusstudio.frostbite.common.util.helpers.DataHelper;
 import org.exodusstudio.frostbite.common.weather.WeatherInfo;
@@ -80,7 +80,10 @@ import org.joml.Vector3f;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Properties;
 
 import static org.exodusstudio.frostbite.common.util.Util.isFrostbite;
 
@@ -106,8 +109,7 @@ public class ClientEvents {
         ClientTickEvent.CLIENT_POST.register(ClientEvents::codexOpen);
         ClientTickEvent.CLIENT_POST.register(ClientEvents::parryInput);
         ClientTickEvent.CLIENT_POST.register(ClientEvents::shader);
-        ClientTickEvent.CLIENT_POST.register(ClientEvents::screenShakeTick);
-        ClientTickEvent.CLIENT_POST.register(ClientEvents::screenShake);
+        ClientLifecycleEvent.CLIENT_STOPPING.register(ClientEvents::restoreShaderSettings);
     }
 
     public static void codexEntryUnlocked(CodexEntryUnlockedEvent event) {
@@ -586,6 +588,11 @@ public class ClientEvents {
         RandomSource random = player.getRandom();
         if (level.isClientSide() && isFrostbite(level)) {
             WeatherInfo weatherInfo = DataHelper.getWeatherInfo(level);
+            if (weatherInfo.snowTime <= 0
+                    && weatherInfo.blizzardTime <= 0
+                    && weatherInfo.whiteoutTime <= 0
+                    && weatherInfo.blizzardLevel <= 0.0F
+                    && weatherInfo.whiteoutLevel <= 0.0F) return;
             float r = Mth.lerp(weatherInfo.whiteoutLevel,
                     Mth.lerp(weatherInfo.blizzardLevel, 30, 20), 15);
             float offset = Mth.lerp(weatherInfo.whiteoutLevel,
@@ -613,30 +620,157 @@ public class ClientEvents {
         }
     }
 
+    private static Class<?> irisClass;
+    private static boolean irisClassChecked;
+    private static String complementarySettingsPack;
+    private static Properties originalComplementarySettings;
+    private static boolean frostbiteComplementarySettingsApplied;
+
     public static void shader(Minecraft minecraft) {
-//        if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.tickCount > 5)
-//            Minecraft.getInstance().gameRenderer.setPostEffect(
-//                    Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "custom"));
-    }
+        Class<?> iris = getIrisClass();
+        if (iris == null) return;
 
-    public static void screenShakeTick(Minecraft minecraft) {
-        ScreenShakeHandler.tick();
-    }
+        try {
+            String packName = (String) iris.getMethod("getCurrentPackName").invoke(null);
 
-    static int screenShakeTicks = 0;
-    public static void screenShake(Minecraft client) {
-        Minecraft minecraft =  Minecraft.getInstance();
-        Player player = minecraft.player;
-        if (player == null) return;
+            boolean shadersDisabled = packName == null || packName.equalsIgnoreCase("(off)");
+            if (shadersDisabled) return;
 
-        WeatherInfo weatherInfo = DataHelper.getWeatherInfo(minecraft.level);
-        if (minecraft.level.canSeeSky(player.blockPosition()) && minecraft.level.dimension() == Util.FROSTBITE_KEY) {
-            screenShakeTicks++;
-            ScreenShakeHandler.triggerShake(Mth.lerp(weatherInfo.whiteoutLevel,
-                    Mth.lerp(weatherInfo.blizzardLevel, 0, 0.25), 0.5));
-            if (screenShakeTicks >= 10) {
-                screenShakeTicks = 0;
+            if (!packName.toLowerCase(Locale.ROOT).contains("complementaryunbound")) {
+                complementarySettingsPack = null;
+                originalComplementarySettings = null;
+                frostbiteComplementarySettingsApplied = false;
+                return;
             }
+
+            if (!packName.equals(complementarySettingsPack)) {
+                complementarySettingsPack = packName;
+                originalComplementarySettings = null;
+                frostbiteComplementarySettingsApplied = false;
+            }
+
+            boolean inFrostbite = minecraft.level != null
+                    && isFrostbite(minecraft.level);
+            if (inFrostbite == frostbiteComplementarySettingsApplied) return;
+
+            if (inFrostbite) {
+                Properties currentSettings = captureShaderPackSettings(iris);
+                if (currentSettings == null) return;
+
+                Properties frostbiteSettings = new Properties();
+                applyFrostbiteShaderSettings(frostbiteSettings, currentSettings);
+
+                reloadShaderPack(iris, frostbiteSettings);
+                originalComplementarySettings = currentSettings;
+                frostbiteComplementarySettingsApplied = true;
+                Frostbite.LOGGER.info("Applied Frostbite Complementary Unbound settings to {}", packName);
+            } else if (originalComplementarySettings != null) {
+                reloadShaderPack(iris, originalComplementarySettings);
+                originalComplementarySettings = null;
+                frostbiteComplementarySettingsApplied = false;
+                Frostbite.LOGGER.info("Restored Complementary Unbound settings for {}", packName);
+            }
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            Frostbite.LOGGER.warn("Unable to apply Complementary Unbound compatibility settings", exception);
         }
     }
+
+    public static void restoreShaderSettings(Minecraft minecraft) {
+        if (!frostbiteComplementarySettingsApplied || originalComplementarySettings == null) return;
+
+        Class<?> iris = getIrisClass();
+        if (iris == null) return;
+
+        try {
+            reloadShaderPack(iris, originalComplementarySettings);
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            Frostbite.LOGGER.warn("Unable to restore Complementary Unbound settings while stopping", exception);
+        } finally {
+            originalComplementarySettings = null;
+            frostbiteComplementarySettingsApplied = false;
+        }
+    }
+
+    private static Class<?> getIrisClass() {
+        if (!irisClassChecked) {
+            irisClassChecked = true;
+            try {
+                irisClass = Class.forName("net.irisshaders.iris.Iris");
+            } catch (ClassNotFoundException | LinkageError | SecurityException ignored) {
+                // Iris is optional; vanilla rendering uses the environment attributes directly.
+            }
+        }
+        return irisClass;
+    }
+
+    private static Properties captureShaderPackSettings(Class<?> iris) throws ReflectiveOperationException {
+        Object currentPackResult = iris.getMethod("getCurrentPack").invoke(null);
+        Object currentPack = currentPackResult instanceof Optional<?> optional ? optional.orElse(null) : currentPackResult;
+        if (currentPack == null) return null;
+
+        Properties settings = new Properties();
+
+        Object shaderPackOptions = currentPack.getClass().getMethod("getShaderPackOptions").invoke(currentPack);
+        Object optionValues = shaderPackOptions.getClass().getMethod("getOptionValues").invoke(shaderPackOptions);
+        Object optionSet = optionValues.getClass().getMethod("getOptionSet").invoke(optionValues);
+        Map<?, ?> booleanOptions = (Map<?, ?>) optionSet.getClass().getMethod("getBooleanOptions").invoke(optionSet);
+        Map<?, ?> stringOptions = (Map<?, ?>) optionSet.getClass().getMethod("getStringOptions").invoke(optionSet);
+
+        var booleanValue = optionValues.getClass().getMethod("getBooleanValueOrDefault", String.class);
+        for (Object option : booleanOptions.keySet()) {
+            String name = (String) option;
+            settings.setProperty(name, Boolean.toString((Boolean) booleanValue.invoke(optionValues, name)));
+        }
+
+        var stringValue = optionValues.getClass().getMethod("getStringValueOrDefault", String.class);
+        for (Object option : stringOptions.keySet()) {
+            String name = (String) option;
+            settings.setProperty(name, (String) stringValue.invoke(optionValues, name));
+        }
+        return settings;
+    }
+
+    private static void reloadShaderPack(Class<?> iris, Properties settings) throws ReflectiveOperationException {
+        iris.getMethod("queueShaderPackOptionsFromProperties", Properties.class).invoke(null, settings);
+        iris.getMethod("reload").invoke(null);
+    }
+
+    private static void applyFrostbiteShaderSettings(Properties settings, Properties supportedSettings) {
+        settings.setProperty("AMBIENT_MULT", "200");
+        settings.setProperty("ATM_COLOR_MULTS", "true");
+        settings.setProperty("ATM_FOG_MULT", "0.95");
+        settings.setProperty("ATM_FOG_DISTANCE", "10");
+        settings.setProperty("ATM_FOG_ALTITUDE", "100");
+        settings.setProperty("ATM_MORNING_B", "2.00");
+        settings.setProperty("ATM_NIGHT_B", "2.00");
+        settings.setProperty("ATM_NOON_B", "2.00");
+        settings.setProperty("ATM_RAIN_R", "0.65");
+        settings.setProperty("ATM_RAIN_G", "0.80");
+        settings.setProperty("ATM_RAIN_B", "2.00");
+        settings.setProperty("ATM_RAIN_I", "1.25");
+        settings.setProperty("AURORA_CONDITION", "0");
+        settings.setProperty("BLOOM_STRENGTH", "0.054");
+        settings.setProperty("CLOUD_B", "300");
+        settings.setProperty("COLORGRADING", "true");
+        settings.setProperty("GR_RB", "20");
+        settings.setProperty("GR_RR", "40");
+        settings.setProperty("LIGHT_COLOR_MULTS", "true");
+        settings.setProperty("LIGHT_MORNING_B", "2.00");
+        settings.setProperty("LIGHT_NIGHT_B", "2.00");
+        settings.setProperty("LIGHT_NOON_B", "2.00");
+        settings.setProperty("LIGHT_RAIN_B", "2.00");
+        settings.setProperty("NIGHT_NEBULAE", "1");
+        settings.setProperty("RAINBOWS", "0");
+        settings.setProperty("RAIN_STYLE", "2");
+        settings.setProperty("T_SATURATION", "0.80");
+        settings.setProperty("TM_CONTRAST", "0.80");
+        settings.setProperty("TM_EXPOSURE", "0.80");
+        settings.setProperty("SSAO_I", "55");
+        settings.setProperty("VANILLAAO_I", "65");
+
+        for (String option : new ArrayList<>(settings.stringPropertyNames())) {
+            if (!supportedSettings.containsKey(option)) settings.remove(option);
+        }
+    }
+
 }

@@ -1,4 +1,10 @@
 {
+  "attributes": {
+    "minecraft:visual/fog_color": "#496ab8",
+    "minecraft:visual/fog_start_distance": -50,
+    "minecraft:visual/fog_end_distance": 100,
+    "minecraft:visual/sky_fog_end_distance": 0
+  },
   "temperature_modifier": "frozen",
   "carvers": [
     "minecraft:cave",
@@ -6,7 +12,7 @@
   ],
   "downfall": 0.3,
   "effects": {
-    "fog_color": 8289748,
+    "fog_color": 4811448,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2,
