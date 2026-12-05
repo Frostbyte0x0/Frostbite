@@ -46,6 +46,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.exodusstudio.frostbite.Frostbite;
 import org.exodusstudio.frostbite.client.codex.CodexEntryToast;
@@ -607,6 +609,24 @@ public class ClientEvents {
                 double d0 = player.getX() + player.getLookAngle().normalize().x * offset + (0.5D - random.nextDouble()) * r;
                 double d1 = player.getY() + player.getLookAngle().normalize().y * offset + (0.5D - random.nextDouble()) * r / 2f + r / 4f;
                 double d2 = player.getZ() + player.getLookAngle().normalize().z * offset + (0.5D - random.nextDouble()) * r;
+
+                // Vanilla weather starts precipitation above the highest
+                // motion-blocking block in each column. This keeps the
+                // weather out of caves while allowing it around cave mouths.
+                int precipitationHeight = level.getHeight(
+                        Heightmap.Types.MOTION_BLOCKING,
+                        Mth.floor(d0),
+                        Mth.floor(d2));
+                if (d1 <= precipitationHeight) continue;
+
+                // Both weather particles use a 0.2 x 0.2 collision box. Do
+                // not create one already inside a block: particle collision
+                // can stop movement into a block, but cannot reliably resolve
+                // an initial intersection with one.
+                AABB particleBox = new AABB(
+                        d0 - 0.1D, d1, d2 - 0.1D,
+                        d0 + 0.1D, d1 + 0.2D, d2 + 0.1D);
+                if (!level.noCollision(particleBox)) continue;
 
                 level.addAlwaysVisibleParticle(
                         random.nextFloat() < Mth.lerp(weatherInfo.whiteoutLevel,
