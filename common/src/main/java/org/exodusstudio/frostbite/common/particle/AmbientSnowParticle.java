@@ -48,7 +48,7 @@ public class AmbientSnowParticle extends BaseAshSmokeParticle {
 
     @Override
     public SingleQuadParticle.Layer getLayer() {
-        return Layer.TRANSLUCENT;
+        return FrostbiteParticleLayers.SNOW;
     }
 
     public record Provider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {

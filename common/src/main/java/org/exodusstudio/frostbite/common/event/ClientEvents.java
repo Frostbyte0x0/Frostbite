@@ -787,6 +787,10 @@ public class ClientEvents {
         settings.setProperty("TM_EXPOSURE", "0.80");
         settings.setProperty("SSAO_I", "55");
         settings.setProperty("VANILLAAO_I", "65");
+        settings.setProperty("MOTION_BLUR_EFFECT", "-1");
+        settings.setProperty("TAA_DEFINE", "1");
+        settings.setProperty("TAA_SMOOTHING", "2");
+        settings.setProperty("TAA_MOVEMENT_IMPROVEMENT_FILTER", "1");
 
         for (String option : new ArrayList<>(settings.stringPropertyNames())) {
             if (!supportedSettings.containsKey(option)) settings.remove(option);
