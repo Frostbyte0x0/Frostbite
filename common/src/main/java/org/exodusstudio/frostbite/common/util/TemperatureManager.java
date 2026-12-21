@@ -129,7 +129,7 @@ public class TemperatureManager {
     public static void affectEntity(ServerLevel serverLevel, LivingEntity entity, float innerTemperature) {
         if (innerTemperature < -10 && entity.canFreeze()) {
             entity.hurtServer(serverLevel, entity.damageSources().source(DamageTypeRegistry.FREEZING),
-                    Mth.clamp(-innerTemperature / 10, 1, 3));
+                    Math.clamp(-innerTemperature / 10, 1, 3));
         }
     }
 }

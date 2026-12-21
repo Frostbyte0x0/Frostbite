@@ -13,6 +13,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -20,7 +21,6 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -208,7 +208,7 @@ public class ClientEvents {
         components.addFirst(Component.translatable("frostbite.armour_bonuses").withStyle(ChatFormatting.GOLD));
 
         int h = components.size() * font.lineHeight + 16;
-        gui.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("friends/toast_background"), x, y - h, w, h);
+        gui.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("friends/toast_background"), x, y - h, w, h);
 
         int i = 0;
         for (Component component : components) {

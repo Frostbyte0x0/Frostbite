@@ -1,12 +1,11 @@
 package org.exodusstudio.frostbite.mixin;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
@@ -42,15 +41,15 @@ public class HudMixin {
             for (int k = 0; k < 10; ++k) {
                 int l = xLeft + k * 8;
                 if (k * 2 + 1 < i) {
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_FULL_SPRITE, l, j, 9, 9);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_FULL_SPRITE, l, j, 9, 9);
                 }
 
                 if (k * 2 + 1 == i) {
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_HALF_SPRITE, l, j, 9, 9);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_HALF_SPRITE, l, j, 9, 9);
                 }
 
                 if (k * 2 + 1 > i) {
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_EMPTY_SPRITE, l, j, 9, 9);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_EMPTY_SPRITE, l, j, 9, 9);
                 }
             }
         }
@@ -58,7 +57,7 @@ public class HudMixin {
     }
 
     @Inject(at = @At("HEAD"), method = "extractCrosshair", cancellable = true)
-    private void renderCrosshair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void renderCrosshair(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         Minecraft minecraft = Minecraft.getInstance();
 
         if (ComboWeapon.shouldShowComboOverlay(minecraft.player)) {
@@ -67,7 +66,7 @@ public class HudMixin {
                 if (minecraft.gameMode.getPlayerMode() != GameType.SPECTATOR || frostbite$hud.canRenderCrosshairForSpectator(minecraft.hitResult)) {
                     if (!minecraft.debugEntries.isCurrentlyEnabled(DebugScreenEntries.THREE_DIMENSIONAL_CROSSHAIR)) {
                         graphics.nextStratum();
-                        graphics.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_SPRITE, (graphics.guiWidth() - 15) / 2, (graphics.guiHeight() - 15) / 2, 15, 15);
+                        graphics.blitSprite(GuiPipeline.CROSSHAIR, CROSSHAIR_SPRITE, (graphics.guiWidth() - 15) / 2, (graphics.guiHeight() - 15) / 2, 15, 15);
                     }
                 }
             }

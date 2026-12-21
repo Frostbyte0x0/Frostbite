@@ -48,7 +48,7 @@ public class CharmFoliagePlacer extends FoliagePlacer {
         // the shape relative to the whole trunk, which allowed leaves to spread
         // down the sides of the tree and made the grove look like a dense hedge.
         int radius = Math.max(2, foliageRadius);
-        int bottom = Math.min(2, Math.max(1, foliageHeight / 2));
+        int bottom = Math.clamp(foliageHeight / 2, 1, 2);
 
         for (int localY = -bottom; localY <= 1; localY++) {
             int layerRadius = localY == -bottom

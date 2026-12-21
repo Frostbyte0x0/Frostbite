@@ -71,9 +71,9 @@ public abstract class CodexTab {
         GuiGraphicsExtractor.fill(0, 0, 234, 113, Mth.floor(this.fade * 255.0F) << 24);
 
         if (increaseFade) {
-            this.fade = Mth.clamp(this.fade + 0.02F, 0.0F, 0.3F);
+            this.fade = Math.clamp(this.fade + 0.02F, 0.0F, 0.3F);
         } else {
-            this.fade = Mth.clamp(this.fade - 0.04F, 0.0F, 1.0F);
+            this.fade = Math.clamp(this.fade - 0.04F, 0.0F, 1.0F);
         }
     }
 
@@ -92,11 +92,11 @@ public abstract class CodexTab {
 
     public void scroll(double mouseX, double mouseY, double dragX, double dragY) {
         if (this.canScrollHorizontally()) {
-            this.scrollX = Mth.clamp(this.scrollX + dragX, -(this.maxX - 234), 0);
+            this.scrollX = Math.clamp(this.scrollX + dragX, -(this.maxX - 234), 0);
         }
 
         if (this.canScrollVertically()) {
-            this.scrollY = Mth.clamp(this.scrollY + dragY, -(this.maxY - 113), 0);
+            this.scrollY = Math.clamp(this.scrollY + dragY, -(this.maxY - 113), 0);
         }
     }
 

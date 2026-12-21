@@ -133,7 +133,7 @@ public class WeavingMenu extends ItemCombinerMenu {
         inputSlots.getItem(1).setDamageValue(inputSlots.getItem(1).getDamageValue() + 1);
         if (inputSlots.getItem(1).isBroken()) inputSlots.getItem(1).shrink(1);
         player.level().playLocalSound(
-                player.getX(), player.getY(), player.getZ(), SoundEvents.SHEARS_SNIP, SoundSource.BLOCKS,
+                player.getX(), player.getY(), player.getZ(), SoundEvents.SHEARS_SNIP.value(), SoundSource.BLOCKS,
                 1.0F, 0.8F + 0.4F * player.getRandom().nextFloat(), false
         );
 

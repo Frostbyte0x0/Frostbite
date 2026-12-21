@@ -1,6 +1,5 @@
 package org.exodusstudio.frostbite.common.block;
 
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -17,6 +16,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
+import java.util.Optional;
 import java.util.OptionalInt;
 
 import static net.minecraft.world.level.block.SnowyBlock.SNOWY;
@@ -25,7 +25,7 @@ public class RangedLeavesBlock extends LeavesBlock {
     public static final IntegerProperty DISTANCE;
 
     public RangedLeavesBlock(Properties properties) {
-        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(Optional.empty(), properties);
         this.registerDefaultState((((this.stateDefinition.any())
                 .setValue(SNOWY, false)
                 .setValue(DISTANCE, 11))

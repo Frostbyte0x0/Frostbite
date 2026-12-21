@@ -68,7 +68,7 @@ public class CombiningMenu extends ItemCombinerMenu {
         inputSlots.getItem(2).shrink(1);
         inputSlots.getItem(3).shrink(1);
         player.level().playLocalSound(
-                player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS,
+                player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.BLOCKS,
                 1.0F, 0.8F + 0.4F * player.getRandom().nextFloat(), false
         );
     }

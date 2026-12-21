@@ -15,21 +15,21 @@ Cool mod :thumbsup:
 [[dependencies.frostbite]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.0,)"
+versionRange = "[26.4.1.0,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.frostbite]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4.1,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.frostbite]]
 modId = "architectury"
 type = "required"
-versionRange = "[22.0.5,)"
+versionRange = "[23.3.4,)"
 ordering = "AFTER"
 side = "BOTH"
 

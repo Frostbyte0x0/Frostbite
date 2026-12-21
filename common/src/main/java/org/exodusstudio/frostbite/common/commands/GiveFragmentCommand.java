@@ -1,10 +1,11 @@
 package org.exodusstudio.frostbite.common.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,7 +30,7 @@ public class GiveFragmentCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("give_fragment")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(
                                 Commands.argument("targets", EntityArgument.players())
                                         .then(
@@ -37,13 +38,13 @@ public class GiveFragmentCommand {
                                                         .executes(c ->
                                                                 giveFragment(c.getSource(), c.getArgument("fragment", String.class), EntityArgument.getPlayers(c, "targets"), 1))
                                                         .then(
-                                                                Commands.argument("level", IntegerArgumentType.integer(1, 4))
+                                                                Commands.argument("level", IntegerArgument.integer(1, 4))
                                                                         .executes(
                                                                                 c -> giveFragment(
                                                                                         c.getSource(),
                                                                                         c.getArgument("fragment", String.class),
                                                                                         EntityArgument.getPlayers(c, "targets"),
-                                                                                        IntegerArgumentType.getInteger(c, "level")
+                                                                                        IntegerArgument.getInteger(c, "level")
                                                                                 )
                                                                         )
                                                         )

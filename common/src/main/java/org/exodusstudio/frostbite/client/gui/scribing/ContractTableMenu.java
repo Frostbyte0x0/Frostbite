@@ -1,6 +1,5 @@
 package org.exodusstudio.frostbite.client.gui.scribing;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
@@ -8,7 +7,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomModelData;
 import org.exodusstudio.frostbite.common.component.ContractData;
 import org.exodusstudio.frostbite.common.contracts.Contract;
 import org.exodusstudio.frostbite.common.contracts.ContractAttributes;
@@ -18,12 +16,9 @@ import org.exodusstudio.frostbite.common.item.contract.ContractItem;
 import org.exodusstudio.frostbite.common.item.contract.PartialContractItem;
 import org.exodusstudio.frostbite.common.item.ThermalLensItem;
 import org.exodusstudio.frostbite.common.registry.DataComponentTypeRegistry;
-import org.exodusstudio.frostbite.common.registry.ItemRegistry;
 import org.exodusstudio.frostbite.common.registry.MenuTypeRegistry;
 import org.exodusstudio.frostbite.common.util.Util;
 import org.exodusstudio.frostbite.common.util.helpers.DataHelper;
-
-import java.util.List;
 
 public class ContractTableMenu extends CombiningMenu {
     public static final int DECIPHERING = 0;
@@ -118,7 +113,7 @@ public class ContractTableMenu extends CombiningMenu {
         consumedSlotA = -1;
         consumedSlotB = -1;
         player.level().playLocalSound(player.getX(), player.getY(), player.getZ(),
-                mode == APPLYING ? SoundEvents.ENCHANTMENT_TABLE_USE : SoundEvents.BOOK_PAGE_TURN,
+                mode == APPLYING ? SoundEvents.ENCHANTMENT_TABLE_USE : SoundEvents.BOOK_PAGE_TURN.value(),
                 SoundSource.BLOCKS, 1.0F, 0.8F + 0.4F * player.getRandom().nextFloat(), false);
     }
 

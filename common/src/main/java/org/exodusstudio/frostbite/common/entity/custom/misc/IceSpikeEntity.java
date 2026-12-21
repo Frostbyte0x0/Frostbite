@@ -108,7 +108,7 @@ public class IceSpikeEntity extends EvokerFangs {
             setDelayTicks(getDelayTicks() - 1);
 
             if (onGround() || this.horizontalCollision || getY() > level().getMaxY() + 40) {
-                level().playSound(this, getX(), getY(), getZ(), SoundEvents.GLASS_BREAK, getSoundSource(), 1.0F, random.nextFloat() * 0.2F + 0.85F);
+                level().playSound(this, getX(), getY(), getZ(), SoundEvents.GLASS.breakSound().orElseThrow(), getSoundSource(), 1.0F, random.nextFloat() * 0.2F + 0.85F);
                 discard();
             }
 

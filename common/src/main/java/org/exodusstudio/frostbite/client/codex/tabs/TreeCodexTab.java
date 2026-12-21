@@ -113,7 +113,7 @@ public class TreeCodexTab extends CodexTab {
     }
 
     public void zoom(double amount) {
-        zoom = (float) Mth.clamp(zoom + amount * 0.1f, 0.5f, 1f);
+        zoom = (float) Math.clamp(zoom + amount * 0.1f, 0.5f, 1f);
         this.minX = (int) (initialMinX * zoom);
         this.minY = (int) (initialMinY * zoom);
         this.maxX = (int) (initialMaxX * zoom);

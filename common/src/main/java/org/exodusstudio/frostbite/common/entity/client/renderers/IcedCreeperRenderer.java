@@ -32,7 +32,7 @@ public class IcedCreeperRenderer extends MobRenderer<IcedCreeperEntity, CreeperR
     protected void scale(CreeperRenderState p_362568_, PoseStack p_114047_) {
         float f = p_362568_.swelling;
         float f1 = 1.0F + Mth.sin(f * 100.0F) * f * 0.01F;
-        f = Mth.clamp(f, 0.0F, 1.0F);
+        f = Math.clamp(f, 0.0F, 1.0F);
         f *= f;
         f *= f;
         float f2 = (1.0F + f * 0.4F) * f1;
@@ -43,7 +43,7 @@ public class IcedCreeperRenderer extends MobRenderer<IcedCreeperEntity, CreeperR
     @Override
     protected float getWhiteOverlayProgress(CreeperRenderState state) {
         float f = state.swelling;
-        return (int)(f * 10.0F) % 2 == 0 ? 0.0F : Mth.clamp(f, 0.5F, 1.0F);
+        return (int)(f * 10.0F) % 2 == 0 ? 0.0F : Math.clamp(f, 0.5F, 1.0F);
     }
 
     @Override

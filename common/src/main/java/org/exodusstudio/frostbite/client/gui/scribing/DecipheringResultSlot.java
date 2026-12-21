@@ -13,7 +13,7 @@ public class DecipheringResultSlot extends Slot {
     Player player;
 
     public DecipheringResultSlot(Player player, Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Section.RESULT);
         this.player = player;
     }
 
@@ -27,7 +27,7 @@ public class DecipheringResultSlot extends Slot {
         ContractAttribute a = ContractAttribute.getAttribute(carried);
         if (a != null) LivingContractInfo.addDiscoveredAttribute(player, a);
         player.level().playLocalSound(
-                player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS,
+                player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.BLOCKS,
                 1.0F, 0.8F + 0.4F * player.getRandom().nextFloat(), false
         );
         super.onTake(player, carried);

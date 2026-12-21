@@ -4,12 +4,12 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -88,8 +88,10 @@ public class CodexScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         int i = (this.width - 252) / 2;
         int j = (this.height - 140) / 2;
@@ -161,7 +163,7 @@ public class CodexScreen extends Screen {
     }
 
     public void renderWindow(GuiGraphicsExtractor gui, int offsetX, int offsetY, int p_470848_, int p_470691_) {
-        gui.blit(RenderPipelines.GUI_TEXTURED, WINDOW_LOCATION, offsetX, offsetY, 0, 0, 252, 140, 256, 256);
+        gui.blit(GuiPipeline.TEXTURED, WINDOW_LOCATION, offsetX, offsetY, 0, 0, 252, 140, 256, 256);
         for (CodexTab tab : Codex.TABS) {
             tab.drawTab(gui, offsetX, offsetY, p_470848_, p_470691_, tab == this.selectedTab);
         }

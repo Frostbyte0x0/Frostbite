@@ -1,6 +1,5 @@
 package org.exodusstudio.frostbite.common.worldgen.features;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;

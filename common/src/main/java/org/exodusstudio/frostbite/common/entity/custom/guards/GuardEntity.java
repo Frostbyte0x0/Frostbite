@@ -201,7 +201,7 @@ public class GuardEntity extends StateMonsterEntity {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.LANTERN_STEP;
+        return SoundEvents.LANTERN.stepSound().orElseThrow().value();
     }
 
     @Override

@@ -3,8 +3,12 @@ package org.exodusstudio.frostbite.mixin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.InventoryMenu;
 import org.exodusstudio.frostbite.common.registry.AttachmentRegistry;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -13,21 +17,27 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(InventoryScreen.class)
-public class InventoryScreenMixin {
+public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMenu> {
     @Unique
     InventoryScreen frostbite$screen = (InventoryScreen) ((Object) this);
     @Unique
     CycleButton<Boolean> frostbite$cycleButton;
 
-    @Inject(at = @At("HEAD"), method = "init")
-    private void init(CallbackInfo ci) {
-        if (frostbite$setScreen()) return;
-        frostbite$refreshButton();
-        frostbite$screen.addRenderableWidget(frostbite$cycleButton);
+    public InventoryScreenMixin(InventoryMenu menu, RecipeBookComponent<?> recipeBookComponent, Inventory inventory, Component title) {
+        super(menu, recipeBookComponent, inventory, title);
+    }
+
+    @Override
+    protected void init() {
+        if (!frostbite$setScreen()) {
+            frostbite$refreshButton();
+            frostbite$screen.addRenderableWidget(frostbite$cycleButton);
+        }
+        super.init();
     }
 
     @Inject(at = @At("HEAD"), method = "extractBackground")
-    private void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         frostbite$cycleButton.setX(frostbite$screen.leftPos + 76);
         frostbite$cycleButton.setY(frostbite$screen.topPos + 44);
     }

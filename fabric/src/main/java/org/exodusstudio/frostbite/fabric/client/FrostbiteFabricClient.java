@@ -53,7 +53,7 @@ public final class FrostbiteFabricClient implements ClientModInitializer {
         HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "thermal_lens_overlay"),
                 ThermalLensOverlay::render);
         HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "combo_charge"),
-                (graphics, deltaTracker) -> ClientEvents.comboCharge(graphics));
+                graphics -> ClientEvents.comboCharge(graphics));
     }
 
     private void registerParticles() {

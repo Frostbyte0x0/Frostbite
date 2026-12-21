@@ -176,7 +176,7 @@ public class FrozenRemnantsEntity extends Mob {
 
         if (this.shouldPlaySound()) {
             this.setShouldPlaySound(false);
-            this.level().playSound(owner, this.getOnPos(), SoundEvents.POWDER_SNOW_PLACE, SoundSource.HOSTILE, 1f, this.level().getRandom().nextFloat() * 0.1F + 0.9F);
+            this.level().playSound(owner, this.getOnPos(), SoundEvents.POWDER_SNOW.placeSound().orElseThrow(), SoundSource.HOSTILE, 1f, this.level().getRandom().nextFloat() * 0.1F + 0.9F);
         }
     }
 
@@ -203,7 +203,7 @@ public class FrozenRemnantsEntity extends Mob {
     public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float damage) {
         if (damageSource.getEntity() == null) {
             return false;
-        } else if (!damageSource.getEntity().is(getOwner())) {
+        } else if (damageSource.getEntity() != getOwner()) {
             return false;
         }
 

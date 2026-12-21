@@ -1,7 +1,6 @@
 package org.exodusstudio.frostbite.client.overlays;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -39,7 +38,7 @@ public class FireOverlay {
             FIRE4, FIRE5, FIRE6, FIRE7};
 
 
-    public static void render(GuiGraphicsExtractor gui, DeltaTracker ignored) {
+    public static void render(GuiGraphicsExtractor gui) {
         Player player = Minecraft.getInstance().player;
         assert player != null;
 

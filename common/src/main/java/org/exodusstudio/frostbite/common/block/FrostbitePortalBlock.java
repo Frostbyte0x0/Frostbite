@@ -114,16 +114,18 @@ public class FrostbitePortalBlock extends Block implements Portal {
                         destinationLevel.getServer().registryAccess(), chunkgenerator, chunkgenerator.getBiomeSource(),
                         destinationLevel.getChunkSource().randomState().createClimateSampler(SamplerContext.EMPTY_UNCACHED),
                         destinationLevel.getChunkSource().randomState(), destinationLevel.getStructureTemplateManager(), destinationLevel.getSeed(),
-                        new ChunkPos(pos.getX(), pos.getZ()), 0, destinationLevel, (biomeHolder) -> true);
-                BoundingBox boundingbox = structurestart.getBoundingBox();
-                ChunkPos chunkpos = new ChunkPos(SectionPos.blockToSectionCoord(boundingbox.minX()),
-                        SectionPos.blockToSectionCoord(boundingbox.minZ()));
-                ChunkPos chunkpos1 = new ChunkPos(SectionPos.blockToSectionCoord(boundingbox.maxX()),
-                        SectionPos.blockToSectionCoord(boundingbox.maxZ()));
-                ChunkPos.rangeClosed(chunkpos, chunkpos1).forEach((chunkPos) -> structurestart
-                        .placeInChunk(destinationLevel, destinationLevel.structureManager(), chunkgenerator, destinationLevel.getRandom(),
-                                new BoundingBox(chunkPos.getMinBlockX(), destinationLevel.getMinY(), chunkPos.getMinBlockZ(),
-                                        chunkPos.getMaxBlockX(), destinationLevel.getMaxY() + 1, chunkPos.getMaxBlockZ()), chunkPos));
+                        new ChunkPos(pos.getX(), pos.getZ()), destinationLevel, (biomeHolder) -> true);
+                if (structurestart != null) {
+                    BoundingBox boundingbox = structurestart.getBoundingBox();
+                    ChunkPos chunkpos = new ChunkPos(SectionPos.blockToSectionCoord(boundingbox.minX()),
+                            SectionPos.blockToSectionCoord(boundingbox.minZ()));
+                    ChunkPos chunkpos1 = new ChunkPos(SectionPos.blockToSectionCoord(boundingbox.maxX()),
+                            SectionPos.blockToSectionCoord(boundingbox.maxZ()));
+                    ChunkPos.rangeClosed(chunkpos, chunkpos1).forEach((chunkPos) -> structurestart
+                            .placeInChunk(destinationLevel, destinationLevel.structureManager(), chunkgenerator, destinationLevel.getRandom(),
+                                    new BoundingBox(chunkPos.getMinBlockX(), destinationLevel.getMinY(), chunkPos.getMinBlockZ(),
+                                            chunkPos.getMaxBlockX(), destinationLevel.getMaxY() + 1, chunkPos.getMaxBlockZ()), chunkPos));
+                }
             } catch (IllegalStateException ignored) {}
             exitPos = DataHelper.getBlockPos(destinationLevel, "frostbite_spawn_point").offset(0, -2, 0);
         } else {

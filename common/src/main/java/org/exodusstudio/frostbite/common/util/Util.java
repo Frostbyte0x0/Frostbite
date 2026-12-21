@@ -1,11 +1,11 @@
 package org.exodusstudio.frostbite.common.util;
 
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
@@ -17,7 +17,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
@@ -177,7 +176,7 @@ public class Util {
         AnimationState newAnimationState
     ) {
         if (ticksSinceLastChange < blendTicks) {
-            float blendProgress = Mth.clamp((ticksSinceLastChange + partialTick) / blendTicks, 0f, 1f);
+            float blendProgress = Math.clamp((ticksSinceLastChange + partialTick) / blendTicks, 0f, 1f);
 
             lastAnimationState.ifStarted((state) -> lastAnimation.apply(state.getTimeInMillis(ageInTicks), 1 - blendProgress));
             newAnimationState.ifStarted((state) -> newAnimation.apply(state.getTimeInMillis(ageInTicks), blendProgress));
@@ -185,7 +184,7 @@ public class Util {
     }
 
     public static void drawTexture(GuiGraphicsExtractor graphics, int leftPos, int topPos, int width, int height, Identifier texture) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos, topPos, 0f, 0f, width, height, width, height);
+        graphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos, 0f, 0f, width, height, width, height);
     }
 
     public static void drawMultilineText(GuiGraphicsExtractor gui, List<FormattedCharSequence> text, int x, int y, int color) {
@@ -201,7 +200,7 @@ public class Util {
 
         for (int attempt = 0; attempt < 16; ++attempt) {
             double xx = user.getX() + (user.getRandom().nextDouble() - 0.5) * diameter;
-            double yy = Mth.clamp(
+            double yy = Math.clamp(
                     user.getY() + (user.getRandom().nextDouble() - 0.5) * diameter,
                     level.getMinY(),
                     (level.getMinY() + level.getLogicalHeight() - 1));
@@ -244,7 +243,7 @@ public class Util {
             double z = (level.getRandom().nextDouble() - 0.5) * diameter;
 
             double xx = pos.x + x;
-            double yy = Mth.clamp(
+            double yy = Math.clamp(
                     pos.y + y,
                     level.getMinY(),
                     (level.getMinY() + level.getLogicalHeight() - 1));

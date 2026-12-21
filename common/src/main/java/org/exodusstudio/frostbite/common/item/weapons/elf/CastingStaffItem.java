@@ -9,7 +9,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.exodusstudio.frostbite.Frostbite;
 import org.exodusstudio.frostbite.common.entity.custom.elves.ElfEntity;
 import org.exodusstudio.frostbite.common.entity.custom.helper.PseudoEntity;
 import org.exodusstudio.frostbite.common.entity.custom.misc.IceSpikeEntity;
@@ -20,9 +19,7 @@ import org.exodusstudio.frostbite.common.util.helpers.DataHelper;
 import org.exodusstudio.frostbite.common.util.helpers.Vec3Helper;
 import org.joml.Vector3f;
 
-import java.util.HashSet;
 import java.util.Optional;
-import java.util.Set;
 
 public class CastingStaffItem extends ModeWeapon {
     public static final String[] MODES = new String[]{"floor", "throw"};
