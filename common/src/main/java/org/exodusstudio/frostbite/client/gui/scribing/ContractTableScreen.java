@@ -3,10 +3,10 @@ package org.exodusstudio.frostbite.client.gui.scribing;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -49,6 +49,6 @@ public class ContractTableScreen extends ItemCombinerScreen<ContractTableMenu> {
 
     @Override
     protected void extractErrorIcon(GuiGraphicsExtractor graphics, int x, int y) {
-        if (!menu.canCraft()) graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ERROR_SPRITE, x + 87, y + 32, 28, 21);
+        if (!menu.canCraft()) graphics.blitSprite(GuiPipeline.TEXTURED, ERROR_SPRITE, x + 87, y + 32, 28, 21);
     }
 }

@@ -293,7 +293,7 @@ public class MonkEntity extends Monster implements TargetingEntity { // TODO: ch
 
         if (!entities.isEmpty()) {
             for (LivingEntity entity : entities) {
-                if (!entity.is(this)) {
+                if (entity != this) {
                     float num = 10f / (distanceTo(entity) + 3f);
                     Vec3 mul = new Vec3(num, num * 0.5, num);
                     Vec3 v = calculateDir(this, entity, mul);

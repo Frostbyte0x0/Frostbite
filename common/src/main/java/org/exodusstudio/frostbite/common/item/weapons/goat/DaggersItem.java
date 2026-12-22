@@ -34,7 +34,7 @@ public class DaggersItem extends ComboWeapon {
 
         if (!level.isClientSide()) {
             user.level().playSound(null, user.getX(), user.getY(), user.getZ(),
-                    SoundEvents.SNOW_HIT, SoundSource.PLAYERS, 1.0f, 1);
+                    SoundEvents.SNOW.hitSound().orElseThrow(), SoundSource.PLAYERS, 1.0f, 1);
 
             ((ServerLevel) level).sendParticles(ParticleTypes.CLOUD,
                     user.getX(), user.getY(), user.getZ(),

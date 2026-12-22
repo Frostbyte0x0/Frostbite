@@ -6,6 +6,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -34,7 +35,7 @@ public class BlockRegistry {
                     .noCollision()
                     .randomTicks()
                     .strength(-1.0F)
-                    .sound(SoundType.GLASS)
+                    .sound(BlockSoundSets.GLASS)
                     .lightLevel(_ -> 11)
                     .pushReaction(PushReaction.IMMOVEABLE)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "frostbite_portal")))));
@@ -222,13 +223,13 @@ public class BlockRegistry {
             () -> new FenceGateBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_fence_gate")))));
     public static final DeferredBlock<Block> MISTY_DOOR = registerBlock("misty_door",
-            () -> new DoorBlock(BlockSetType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
+            () -> new DoorBlock(BlockSetType.DEFAULT_WOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_door")))));
     public static final DeferredBlock<Block> MISTY_TRAPDOOR = registerBlock("misty_trapdoor",
-            () -> new TrapDoorBlock(BlockSetType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)
+            () -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_trapdoor")))));
     public static final DeferredBlock<Block> MISTY_BUTTON = registerBlock("misty_button",
-            () -> new ButtonBlock(BlockSetType.ACACIA, 30, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON)
+            () -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_button")))));
     public static final DeferredBlock<Block> MISTY_LEAVES = registerBlock("misty_leaves",
             () -> new RangedLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
@@ -253,7 +254,7 @@ public class BlockRegistry {
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "frozen_dirt")))));
     public static final DeferredBlock<Block> SNOWY_MISTY_GRASS = registerBlock("snowy_misty_grass",
             () -> new MistyGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK)
-                    .sound(SoundType.SNOW)
+                    .sound(BlockSoundSets.SNOW)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "snowy_misty_grass")))));
 
     // DIM WOOD
@@ -362,9 +363,17 @@ public class BlockRegistry {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_planks")))));
     public static final DeferredBlock<Block> LAVENDER_LEAVES = registerBlock("lavender_leaves",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
-                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_leaves")))) {
-            });
+            () -> new LavenderLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_leaves")))));
+    public static final DeferredBlock<Block> LAVENDER_BERRIES = registerFoodBlock("lavender_berries",
+            () -> new LavenderBerriesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES)
+                    .lightLevel(CaveVines.emission(10))
+                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_berries")))),
+            FoodRegistry.LAVENDER_BERRIES);
+    public static final DeferredBlock<Block> LAVENDER_BERRIES_PLANT = BLOCKS.register("lavender_berries_plant",
+            () -> new LavenderBerriesPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES_PLANT)
+                    .lightLevel(CaveVines.emission(10))
+                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_berries_plant")))));
     public static final DeferredBlock<Block> LAVENDER_SAPLING = registerBlock("lavender_sapling",
             () -> new SaplingBlock(TreeGrowers.LAVENDER, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).noCollision()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_sapling")))));
@@ -439,7 +448,7 @@ public class BlockRegistry {
             () -> new ChilliPepperPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)
                     .randomTicks()
                     .noCollision()
-                    .sound(SoundType.SWEET_BERRY_BUSH)
+                    .sound(BlockSoundSets.SWEET_BERRY_BUSH)
                     .pushReaction(PushReaction.POPPED)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "chilli_pepper_plant")))));
 
@@ -482,6 +491,14 @@ public class BlockRegistry {
     public static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
         registerBlockItem(name, toReturn);
+        return toReturn;
+    }
+
+    public static <T extends Block> DeferredBlock<T> registerFoodBlock(String name, Supplier<T> block, net.minecraft.world.food.FoodProperties food) {
+        DeferredBlock<T> toReturn = BLOCKS.register(name, block);
+        ItemRegistry.ITEMS.register(name, id -> new BlockItem(toReturn.get(), new Item.Properties()
+                .food(food)
+                .setId(ResourceKey.create(Registries.ITEM, id))));
         return toReturn;
     }
 

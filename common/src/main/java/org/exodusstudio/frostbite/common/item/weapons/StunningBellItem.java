@@ -33,7 +33,7 @@ public class StunningBellItem extends Item {
 
             if (!entities.isEmpty()) {
                 for (LivingEntity entity : entities) {
-                    if (!entity.is(player)) {
+                    if (entity != player) {
                         float num = 10f / (player.distanceTo(entity) + 3f);
                         Vec3 mul = new Vec3(num, num * 0.5, num);
                         entity.addDeltaMovement(calculateDir(player, entity, mul));

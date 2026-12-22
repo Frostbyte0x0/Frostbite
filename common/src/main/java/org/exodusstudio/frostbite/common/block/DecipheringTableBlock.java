@@ -107,7 +107,7 @@ public class DecipheringTableBlock extends BaseEntityBlock {
             double y = pos.getY();
             double z = pos.getZ() + 0.5;
             if (random.nextDouble() < 0.1) {
-                level.playLocalSound(x, y, z, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8f + random.nextFloat() * 0.4f, false);
+                level.playLocalSound(x, y, z, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.BLOCKS, 1.0F, 0.8f + random.nextFloat() * 0.4f, false);
             }
 
             Direction direction = state.getValue(FACING);

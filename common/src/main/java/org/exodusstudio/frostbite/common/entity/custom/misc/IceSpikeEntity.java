@@ -16,6 +16,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.exodusstudio.frostbite.common.mixinterfaces.TE;
 import org.exodusstudio.frostbite.common.registry.EntityRegistry;
 
 import org.jetbrains.annotations.Nullable;
@@ -47,6 +48,7 @@ public class IceSpikeEntity extends EvokerFangs {
     ) {
         this(EntityRegistry.ICE_SPIKE.get(), level);
         this.setDelayTicks(warmupDelay);
+        this.warmupDelayTicks = warmupDelay;
         this.setOwner(owner);
         this.setYRot(yRot);
         this.setXRot(xRot);
@@ -82,7 +84,7 @@ public class IceSpikeEntity extends EvokerFangs {
         if (p_36935_ == 4) {
             this.clientSideAttackStarted = true;
             if (!isSilent()) {
-                level().playLocalSound(getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_BREAK, getSoundSource(), 1.0F, random.nextFloat() * 0.2F + 0.85F, false);
+                level().playLocalSound(getX(), getY(), getZ(), SoundEvents.SPEAR_HIT.value(), getSoundSource(), 0.5F, random.nextFloat() * 0.2F + 0.85F, false);
             }
         }
     }
@@ -106,7 +108,7 @@ public class IceSpikeEntity extends EvokerFangs {
             setDelayTicks(getDelayTicks() - 1);
 
             if (onGround() || this.horizontalCollision || getY() > level().getMaxY() + 40) {
-                level().playSound(this, getX(), getY(), getZ(), SoundEvents.GLASS_BREAK, getSoundSource(), 1.0F, random.nextFloat() * 0.2F + 0.85F);
+                level().playSound(this, getX(), getY(), getZ(), SoundEvents.GLASS.breakSound().orElseThrow(), getSoundSource(), 1.0F, random.nextFloat() * 0.2F + 0.85F);
                 discard();
             }
 
@@ -124,7 +126,8 @@ public class IceSpikeEntity extends EvokerFangs {
         if (target.isAlive() && target != livingentity) {
             if (livingentity == null) {
                 if (level() instanceof ServerLevel serverLevel) {
-                    target.hurtServer(serverLevel, this.damageSources().magic(), 4);
+                    target.hurtServer(serverLevel, this.damageSources().magic(), 9);
+                    ((TE) target).decreaseTemperature(3, false);
                 }
             } else {
                 if (livingentity.isAlliedTo(target)) {
@@ -134,7 +137,8 @@ public class IceSpikeEntity extends EvokerFangs {
                 DamageSource damagesource = this.damageSources().indirectMagic(this, livingentity);
                 Level var5 = this.level();
                 if (var5 instanceof ServerLevel serverlevel) {
-                    if (target.hurtServer(serverlevel, damagesource, 6.0F)) {
+                    if (target.hurtServer(serverlevel, damagesource, 9)) {
+                        ((TE) target).decreaseTemperature(3, false);
                         EnchantmentHelper.doPostAttackEffects(serverlevel, target, damagesource);
                     }
                 }

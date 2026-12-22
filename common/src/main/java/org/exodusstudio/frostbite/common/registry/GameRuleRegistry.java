@@ -1,9 +1,10 @@
 package org.exodusstudio.frostbite.common.registry;
 
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.serialization.Codec;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.gamerules.GameRule;
@@ -22,7 +23,7 @@ public class GameRuleRegistry {
             GAME_RULES.register("spawn_frozen_remnants_if_not_keep_inventory", () -> new GameRule<>(
                 GameRuleCategory.PLAYER,
                 GameRuleType.BOOL,
-                BoolArgumentType.bool(),
+                BooleanArgument.INSTANCE,
                 GameRuleTypeVisitor::visitBoolean,
                 Codec.BOOL,
                 (p_460985_) -> p_460985_ ? 1 : 0,
@@ -33,7 +34,7 @@ public class GameRuleRegistry {
             GAME_RULES.register("max_frostbite_animal_natural_spawn_count", () -> new GameRule<>(
                 GameRuleCategory.PLAYER,
                 GameRuleType.INT,
-                IntegerArgumentType.integer(-1, 10000),
+                new IntegerArgument(MinMaxBounds.Bounds.between(-1, 10000)),
                 GameRuleTypeVisitor::visitInteger,
                 Codec.INT,
                 i -> i,

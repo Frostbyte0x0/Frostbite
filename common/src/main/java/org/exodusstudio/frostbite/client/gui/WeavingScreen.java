@@ -2,9 +2,9 @@ package org.exodusstudio.frostbite.client.gui;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -34,7 +34,7 @@ public class WeavingScreen extends ItemCombinerScreen<WeavingMenu> {
     @Override
     protected void extractErrorIcon(GuiGraphicsExtractor graphics, int i, int i1) {
         if ((this.menu.getSlot(0).hasItem() || this.menu.getSlot(1).hasItem()) && !this.menu.getSlot(this.menu.getResultSlot()).hasItem()) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ERROR_SPRITE, i + 99, i1 + 45, 28, 21);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ERROR_SPRITE, i + 99, i1 + 45, 28, 21);
         }
     }
 }

@@ -268,7 +268,7 @@ public class ModEvents {
     }
 
     private static void lockIn(LivingEntity target, float durationSeconds) {
-        if (random.nextFloat() >= Mth.clamp(durationSeconds / 2.0F, 0.0F, 1.0F)) return;
+        if (random.nextFloat() >= Math.clamp(durationSeconds / 2.0F, 0.0F, 1.0F)) return;
 
         int durationTicks = Math.max(1, Mth.ceil(durationSeconds * 20.0F));
         DataHelper.setData(target, LOCK_IN_END_TICK, target.tickCount + durationTicks);
@@ -280,7 +280,7 @@ public class ModEvents {
     private static void webbing(LivingEntity target, float slowAmount) {
         int stacks = Math.min(5, DataHelper.getInt(target, WEBBING_STACKS) + 1);
         DataHelper.setData(target, WEBBING_STACKS, stacks);
-        int baseAmplifier = Mth.clamp(Mth.ceil(slowAmount / 25.0F) - 1, 0, 2);
+        int baseAmplifier = Math.clamp(Mth.ceil(slowAmount / 25.0F) - 1, 0, 2);
         DataHelper.setData(target, WEBBING_BASE_AMPLIFIER,
                 Math.max(baseAmplifier, DataHelper.getInt(target, WEBBING_BASE_AMPLIFIER)));
         DataHelper.setData(target, WEBBING_TICKS, 60);
@@ -295,7 +295,7 @@ public class ModEvents {
                 serverLevel.setThunderLevel(0.0F);
             }
 
-            WeatherInfo weatherInfo = DataHelper.getWeatherInfo(serverLevel);
+            WeatherInfo weatherInfo = DataHelper.getWeatherInfo(serverLevel).copy();
 
             if (serverLevel.getGameRules().get(GameRules.ADVANCE_WEATHER)) {
                 int i = weatherInfo.snowTime;
@@ -349,7 +349,7 @@ public class ModEvents {
                 weatherInfo.whiteoutLevel -= 0.0025F;
             }
 
-            weatherInfo.whiteoutLevel = Mth.clamp(weatherInfo.whiteoutLevel, 0.0F, 1.0F);
+            weatherInfo.whiteoutLevel = Math.clamp(weatherInfo.whiteoutLevel, 0.0F, 1.0F);
             weatherInfo.oBlizzardLevel = weatherInfo.blizzardLevel;
             if (weatherInfo.isBlizzarding) {
                 weatherInfo.blizzardLevel += 0.0025F;
@@ -357,7 +357,7 @@ public class ModEvents {
                 weatherInfo.blizzardLevel -= 0.0025F;
             }
 
-            weatherInfo.blizzardLevel = Mth.clamp(weatherInfo.blizzardLevel, 0.0F, 1.0F);
+            weatherInfo.blizzardLevel = Math.clamp(weatherInfo.blizzardLevel, 0.0F, 1.0F);
             DataHelper.setWeatherInfo(serverLevel, weatherInfo);
         }
     }

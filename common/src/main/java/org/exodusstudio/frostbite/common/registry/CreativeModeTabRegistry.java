@@ -234,6 +234,7 @@ public class CreativeModeTabRegistry {
                     output.accept(BlockRegistry.STRIPPED_LAVENDER_WOOD);
                     output.accept(BlockRegistry.LAVENDER_PLANKS);
                     output.accept(BlockRegistry.LAVENDER_LEAVES);
+                    output.accept(BlockRegistry.LAVENDER_BERRIES);
                     output.accept(BlockRegistry.LAVENDER_SAPLING);
 
                     // SHINNING CEDAR WOOD

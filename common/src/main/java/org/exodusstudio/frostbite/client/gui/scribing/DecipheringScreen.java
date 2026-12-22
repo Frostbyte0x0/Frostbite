@@ -3,10 +3,10 @@ package org.exodusstudio.frostbite.client.gui.scribing;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -48,20 +48,22 @@ public class DecipheringScreen extends AbstractRecipeBookScreen<DecipheringMenu>
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         int xo = leftPos;
         int yo = topPos;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, SCRIBING_TABLE_LOCATION, xo, yo, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, SCRIBING_TABLE_LOCATION, xo, yo, 0, 0, imageWidth, imageHeight, 256, 256);
 
         graphics.text(font, TITLE, xo + (180 - Minecraft.getInstance().font.width(TITLE)) / 2, yo - Minecraft.getInstance().font.lineHeight - 2, 0xFFFFFFFF);
 
         int burnProgressWidth = Mth.ceil(menu.getDecipheringProgress() * 24.0F);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BURN_PROGRESS_SPRITE, 24, 16, 0, 0,
+        graphics.blitSprite(GuiPipeline.TEXTURED, BURN_PROGRESS_SPRITE, 24, 16, 0, 0,
                 xo + 53, yo + 32, burnProgressWidth, 16);
 
         if (!menu.canCraft()) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ERROR_SPRITE, xo + 52, yo + 30, 28, 21);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ERROR_SPRITE, xo + 52, yo + 30, 28, 21);
         }
 
         LivingContractInfo info = player.getData(AttachmentRegistry.LIVING_CONTRACT_INFO);

@@ -3,10 +3,10 @@ package org.exodusstudio.frostbite.client.codex;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.exodusstudio.frostbite.client.codex.entries.CodexEntry;
@@ -48,10 +48,10 @@ public class CodexEntryToast implements Toast {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, Font font, long l) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_SPRITE.get(true, false), 0, 0, this.width(), this.height());
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND_SPRITE.get(true, false), 0, 0, this.width(), this.height());
         int textLeft = 42;
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, entry.image, 6, 6, 32, 32);
+        graphics.blitSprite(GuiPipeline.TEXTURED, entry.image, 6, 6, 32, 32);
 
         int textTop = 7;
 

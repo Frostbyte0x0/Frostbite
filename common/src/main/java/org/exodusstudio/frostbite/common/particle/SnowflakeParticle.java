@@ -30,7 +30,7 @@ public class SnowflakeParticle extends SingleQuadParticle {
 
     @Override
     public SingleQuadParticle.Layer getLayer() {
-        return Layer.TRANSLUCENT;
+        return FrostbiteParticleLayers.SNOW;
     }
 
     public void move(double x, double y, double z) {

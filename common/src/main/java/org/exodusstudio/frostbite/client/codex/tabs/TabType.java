@@ -1,7 +1,7 @@
 package org.exodusstudio.frostbite.client.codex.tabs;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import org.exodusstudio.frostbite.common.util.Util;
 
@@ -83,7 +83,7 @@ public enum TabType {
             identifier = advancementtabtype$sprites.middle();
         }
 
-        GuiGraphicsExtractor.blitSprite(RenderPipelines.GUI_TEXTURED, identifier, offsetX, offsetY, this.width, this.height);
+        GuiGraphicsExtractor.blitSprite(GuiPipeline.TEXTURED, identifier, offsetX, offsetY, this.width, this.height);
     }
 
     public void drawIcon(GuiGraphicsExtractor GuiGraphicsExtractor, int offsetX, int offsetY, int index, Identifier identifier) {

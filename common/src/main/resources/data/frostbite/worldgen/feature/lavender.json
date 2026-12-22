@@ -5,10 +5,7 @@
   },
   "decorators": [
     {
-      "type": "minecraft:trunk_vine"
-    },
-    {
-      "type": "minecraft:leave_vine",
+      "type": "frostbite:lavender_berries",
       "probability": 0.12
     }
   ],
@@ -23,7 +20,7 @@
     "id": "frostbite:lavender_leaves",
     "properties": {
       "distance": "7",
-      "persistent": "false",
+      "persistent": "true",
       "waterlogged": "false"
     }
   },

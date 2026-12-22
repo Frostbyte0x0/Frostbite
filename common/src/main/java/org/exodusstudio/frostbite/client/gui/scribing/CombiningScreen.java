@@ -4,9 +4,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -38,7 +38,7 @@ public class CombiningScreen extends ItemCombinerScreen<CombiningMenu> {
     protected void extractErrorIcon(GuiGraphicsExtractor graphics, int i, int i1) {
         if (!this.menu.canCraft()) {
             Component e = this.menu.getErrorMessage().withStyle(ChatFormatting.RED);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ERROR_SPRITE, i + 87, i1 + 32, 28, 21);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ERROR_SPRITE, i + 87, i1 + 32, 28, 21);
             graphics.text(Minecraft.getInstance().font, e, leftPos + (180 - Minecraft.getInstance().font.width(e)) / 2,
                     topPos + Minecraft.getInstance().font.lineHeight - 3, 0xFFFF0000);
         }

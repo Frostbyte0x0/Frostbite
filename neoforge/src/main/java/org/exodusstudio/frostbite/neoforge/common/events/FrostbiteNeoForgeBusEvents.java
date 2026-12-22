@@ -21,6 +21,6 @@ public class FrostbiteNeoForgeBusEvents {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        event.createProvider(ModModelProvider::new);
+        event.addProvider(ModModelProvider::new);
     }
 }

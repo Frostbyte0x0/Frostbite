@@ -19,12 +19,11 @@
     "PathfindingContextMixin",
     "PlayerMixin",
     "ProtoChunkMixin",
-    "ServerPlayerGameModeMixin",
     "ServerPlayerMixin"
   ],
   "client": [
-    "CameraMixin",
     "CreativeModeInventoryScreenMixin",
+    "EndRodParticleMixin",
     "EntityRendererMixin",
     "EntityRenderStateMixin",
     "HudMixin",

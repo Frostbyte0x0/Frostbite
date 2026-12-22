@@ -3,9 +3,9 @@ package org.exodusstudio.frostbite.client.gui.scribing;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -36,7 +36,7 @@ public class ApplyingScreen extends ItemCombinerScreen<ApplyingMenu> {
     @Override
     protected void extractErrorIcon(GuiGraphicsExtractor graphics, int i, int i1) {
         if (!menu.canCraft()) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ERROR_SPRITE, i + 100, i1 + 28, 28, 21);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ERROR_SPRITE, i + 100, i1 + 28, 28, 21);
         }
     }
 }

@@ -1,9 +1,8 @@
 package org.exodusstudio.frostbite.client.overlays;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -20,12 +19,12 @@ public class ThermalLensOverlay {
     private static float scopeScale;
     private static final Identifier THERMAL_LENS_LOCATION = Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "textures/overlays/thermal_lens_overlay.png");
 
-    public static void render(GuiGraphicsExtractor GuiGraphicsExtractor, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor GuiGraphicsExtractor) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         assert player != null;
 
-        float f = deltaTracker.getGameTimeDeltaTicks();
+        float f = GuiGraphicsExtractor.deltaTracker().getGameTimeDeltaTicks();
         scopeScale = Mth.lerp(0.5F * f, scopeScale, 1.125F);
         if (mc.options.getCameraType().isFirstPerson()) {
             if (player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ThermalLensItem && player.isUsingItem()) {
@@ -53,17 +52,17 @@ public class ThermalLensOverlay {
         int l = (GuiGraphicsExtractor.guiHeight() - j) / 2;
         int i1 = k + i;
         int j1 = l + j;
-        GuiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, THERMAL_LENS_LOCATION, k, l, 0.0F, 0.0F, i, j, i, j);
-        GuiGraphicsExtractor.fill(RenderPipelines.GUI, 0, j1, GuiGraphicsExtractor.guiWidth(), GuiGraphicsExtractor.guiHeight(), -16777216);
-        GuiGraphicsExtractor.fill(RenderPipelines.GUI, 0, 0, GuiGraphicsExtractor.guiWidth(), l, -16777216);
-        GuiGraphicsExtractor.fill(RenderPipelines.GUI, 0, l, k, j1, -16777216);
-        GuiGraphicsExtractor.fill(RenderPipelines.GUI, i1, l, GuiGraphicsExtractor.guiWidth(), j1, -16777216);
+        GuiGraphicsExtractor.blit(GuiPipeline.TEXTURED, THERMAL_LENS_LOCATION, k, l, 0.0F, 0.0F, i, j, i, j);
+        GuiGraphicsExtractor.fill(GuiPipeline.DEFAULT, 0, j1, GuiGraphicsExtractor.guiWidth(), GuiGraphicsExtractor.guiHeight(), -16777216);
+        GuiGraphicsExtractor.fill(GuiPipeline.DEFAULT, 0, 0, GuiGraphicsExtractor.guiWidth(), l, -16777216);
+        GuiGraphicsExtractor.fill(GuiPipeline.DEFAULT, 0, l, k, j1, -16777216);
+        GuiGraphicsExtractor.fill(GuiPipeline.DEFAULT, i1, l, GuiGraphicsExtractor.guiWidth(), j1, -16777216);
     }
 
     private static void renderTextureOverlay(GuiGraphicsExtractor GuiGraphicsExtractor, Identifier shaderLocation, float alpha) {
         int i = ARGB.white(alpha);
         GuiGraphicsExtractor.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 shaderLocation,
                 0,
                 0,

@@ -1,9 +1,8 @@
 package org.exodusstudio.frostbite.client.overlays;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
@@ -15,13 +14,13 @@ public class RageOverlay {
             "textures/overlays/rage.png");
     private static final Identifier VIGNETTE_LOCATION = Identifier.withDefaultNamespace("textures/misc/vignette.png");
 
-    public static void render(GuiGraphicsExtractor GuiGraphicsExtractor, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor GuiGraphicsExtractor) {
         Player player = Minecraft.getInstance().player;
 
         assert player != null;
         if (player.hasEffect(EffectRegistry.RAGE)) {
             GuiGraphicsExtractor.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     RAGE,
                     0,
                     0,
@@ -34,7 +33,7 @@ public class RageOverlay {
                     ARGB.color(1000, 256, 256));
 
             GuiGraphicsExtractor.blit(
-                    RenderPipelines.VIGNETTE,
+                    GuiPipeline.VIGNETTE,
                     VIGNETTE_LOCATION,
                     0,
                     0,

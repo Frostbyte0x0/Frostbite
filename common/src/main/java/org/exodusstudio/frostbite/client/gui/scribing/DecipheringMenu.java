@@ -1,7 +1,6 @@
 package org.exodusstudio.frostbite.client.gui.scribing;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,7 +26,7 @@ public class DecipheringMenu extends RecipeBookMenu {
         super(MenuTypeRegistry.DECIPHERING_MENU.get(), containerId);
         this.container = container;
         this.data = data;
-        this.addSlot(new Slot(container, 0, 26, 53));
+        this.addSlot(new Slot(container, 0, 26, 53, Slot.Section.INPUT));
         this.addSlot(new DecipheringLensSlot(container, 1, 26, 12));
         this.addSlot(new DecipheringResultSlot(inventory.player, container, 2, 92, 33));
         this.addStandardInventorySlots(inventory, 8, 84);
@@ -43,7 +42,7 @@ public class DecipheringMenu extends RecipeBookMenu {
     public float getDecipheringProgress() {
         int current = this.data.get(0);
         int total = this.data.get(1);
-        return total != 0 && current != 0 ? Mth.clamp((float)current / (float)total, 0.0F, 1.0F) : 0.0F;
+        return total != 0 && current != 0 ? Math.clamp((float)current / (float)total, 0.0F, 1.0F) : 0.0F;
     }
 
     public ItemStack quickMoveStack(Player player, int slotIndex) {

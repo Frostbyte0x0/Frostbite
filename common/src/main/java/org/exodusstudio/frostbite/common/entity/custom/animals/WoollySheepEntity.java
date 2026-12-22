@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -58,7 +59,7 @@ public class WoollySheepEntity extends Animal implements TemperatureEntity {
         if (dyeColor == DyeColor.WHITE) {
             return -1644826;
         } else {
-            int i = dyeColor.getTextureDiffuseColor();
+            int i = CommonColors.TEXTURE_TINT_COLORS.pick(dyeColor);
             return ARGB.color(255, Mth.floor((float)ARGB.red(i) * 0.75F), Mth.floor((float)ARGB.green(i) * 0.75F), Mth.floor((float)ARGB.blue(i) * 0.75F));
         }
     }

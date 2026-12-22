@@ -19,7 +19,7 @@ public class LiningSlot extends Slot {
     private final Identifier emptyIcon;
 
     public LiningSlot(Container container, LivingEntity owner, EquipmentSlot slot, int slotIndex, int x, int y, @Nullable Identifier emptyIcon) {
-        super(container, slotIndex, x, y);
+        super(container, slotIndex, x, y, Section.EQUIPMENT);
         this.owner = owner;
         this.slot = slot;
         this.emptyIcon = emptyIcon;

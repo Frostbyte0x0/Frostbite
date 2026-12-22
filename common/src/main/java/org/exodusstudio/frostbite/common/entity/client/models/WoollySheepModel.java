@@ -2,17 +2,24 @@ package org.exodusstudio.frostbite.common.entity.client.models;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.QuadrupedModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.entity.state.SheepRenderState;
 
-import java.util.Set;
+import java.util.Map;
 
 public class WoollySheepModel extends QuadrupedModel<SheepRenderState> {
-    public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(false, 8.0F, 4.0F, 2.0F, 2.0F, 24.0F, Set.of("head"));
+    public static final MeshTransformer BABY_TRANSFORMER = mesh -> {
+        MeshDefinition babyMesh = new MeshDefinition();
+        for (Map.Entry<String, PartDefinition> entry : mesh.getRoot().getChildren()) {
+            babyMesh.getRoot().addOrReplaceChild(entry.getKey(), entry.getValue().transformed(entry.getKey().equals("head")
+                    ? p -> p.translated(0.0F, 8.0F, 4.0F)
+                    : p -> p.translated(0.0F, 24.0F, 0.0F).scaled(0.5F)));
+        }
+        return babyMesh;
+    };
 
     private final ModelPart body;
     private final ModelPart rightHindLeg;

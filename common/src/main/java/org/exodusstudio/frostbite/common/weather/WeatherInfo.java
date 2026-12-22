@@ -61,16 +61,39 @@ public class WeatherInfo {
 
     public WeatherInfo() {}
 
+    public WeatherInfo copy() {
+        WeatherInfo copy = new WeatherInfo(
+                snowTime,
+                blizzardTime,
+                whiteoutTime,
+                isBlizzarding,
+                isWhiteouting,
+                blizzardLevel,
+                whiteoutLevel
+        );
+        copy.oBlizzardLevel = oBlizzardLevel;
+        copy.oWhiteoutLevel = oWhiteoutLevel;
+        return copy;
+    }
+
     public float getBlizzardLevel(float partialTick) {
         return Mth.lerp(partialTick, oBlizzardLevel, blizzardLevel);
     }
 
     public void setSnowing() {
-        snowTime = BLIZZARD_DELAY.sample(source);
+        setSnowing(-1);
+    }
+
+    public void setSnowing(int duration) {
+        snowTime = duration >= 0 ? duration : BLIZZARD_DELAY.sample(source);
         blizzardTime = 0;
         whiteoutTime = 0;
         isBlizzarding = false;
         isWhiteouting = false;
+        oBlizzardLevel = 0.0F;
+        blizzardLevel = 0.0F;
+        oWhiteoutLevel = 0.0F;
+        whiteoutLevel = 0.0F;
     }
 
     public void setBlizzarding() {

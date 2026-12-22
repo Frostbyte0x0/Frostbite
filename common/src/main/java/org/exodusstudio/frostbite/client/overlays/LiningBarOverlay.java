@@ -1,9 +1,8 @@
 package org.exodusstudio.frostbite.client.overlays;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -18,7 +17,7 @@ public class LiningBarOverlay {
             Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "textures/overlays/lining_bar/lining_bar_full.png");
 
 
-    public static void render(GuiGraphicsExtractor graphics, DeltaTracker ignored) {
+    public static void render(GuiGraphicsExtractor graphics) {
         Player player = Minecraft.getInstance().player;
         if (player != null) {
             assert Minecraft.getInstance().gameMode != null;
@@ -51,6 +50,6 @@ public class LiningBarOverlay {
     public static void drawTexture(GuiGraphicsExtractor graphics, int leftPos, int topPos, int width, int height, Identifier texture, int level) {
         int green = (int) Mth.lerp(Math.max(0, level - 20) / 4f, 255, 40);
         int colour = ARGB.color(220, green, 220);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos, topPos, 0f, 0f, width, height, width, height, colour);
+        graphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos, 0f, 0f, width, height, width, height, colour);
     }
 }

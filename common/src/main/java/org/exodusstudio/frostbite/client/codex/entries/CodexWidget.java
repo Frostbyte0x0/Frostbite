@@ -4,7 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
@@ -133,7 +133,7 @@ public class CodexWidget {
         int boxX = (int) (scrollX + (getX() + 8 * (1 - sz)) * zoom - 3 * sz);
         int boxY = (int) (scrollY + (getY() + 5 * (1 - sz)) * zoom - 3 * sz);
         if (!this.description.isEmpty()) {
-            gui.blitSprite(RenderPipelines.GUI_TEXTURED, TITLE_BOX_SPRITE, boxX - 6, boxY - 8, this.width, j2);
+            gui.blitSprite(GuiPipeline.TEXTURED, TITLE_BOX_SPRITE, boxX - 6, boxY - 8, this.width, j2);
         }
         this.drops.ifPresent(item -> gui.item(item.getDefaultInstance(), boxX + 4, boxY + 29));
 

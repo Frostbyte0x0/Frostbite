@@ -1,16 +1,10 @@
 package org.exodusstudio.frostbite.common.registry;
 
-import com.mojang.serialization.MapCodec;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import org.exodusstudio.frostbite.Frostbite;
-import org.exodusstudio.frostbite.common.worldgen.features.FrostbiteSnowAndFreezeFeature;
-import org.exodusstudio.frostbite.common.worldgen.features.IceCoreSpikeFeature;
-import org.exodusstudio.frostbite.common.worldgen.features.IcePatchFeature;
 
 public class ConfiguredFeatureRegistry {
     public static final ResourceKey<Feature> MISTY_KEY = registerKey("misty");

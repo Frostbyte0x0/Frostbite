@@ -246,11 +246,11 @@ public class CustomizableHumanoidModel<T extends HumanoidRenderState> extends En
                 AnimationUtils.animateCrossbowHold(this.rightArm, this.leftArm, this.head, true);
                 break;
             case 7:
-                this.rightArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (p_364666_.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+                this.rightArm.xRot = Math.clamp(this.head.xRot - 1.9198622F - (p_364666_.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
                 this.rightArm.yRot = this.head.yRot - 0.2617994F;
                 break;
             case 8:
-                this.rightArm.xRot = Mth.clamp(this.head.xRot, -1.2F, 1.2F) - 1.4835298F;
+                this.rightArm.xRot = Math.clamp(this.head.xRot, -1.2F, 1.2F) - 1.4835298F;
                 this.rightArm.yRot = this.head.yRot - ((float)Math.PI / 6F);
                 break;
             case 9:
@@ -295,11 +295,11 @@ public class CustomizableHumanoidModel<T extends HumanoidRenderState> extends En
                 AnimationUtils.animateCrossbowHold(this.rightArm, this.leftArm, this.head, false);
                 break;
             case 7:
-                this.leftArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (p_361741_.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+                this.leftArm.xRot = Math.clamp(this.head.xRot - 1.9198622F - (p_361741_.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
                 this.leftArm.yRot = this.head.yRot + 0.2617994F;
                 break;
             case 8:
-                this.leftArm.xRot = Mth.clamp(this.head.xRot, -1.2F, 1.2F) - 1.4835298F;
+                this.leftArm.xRot = Math.clamp(this.head.xRot, -1.2F, 1.2F) - 1.4835298F;
                 this.leftArm.yRot = this.head.yRot + ((float)Math.PI / 6F);
                 break;
             case 9:
@@ -316,8 +316,8 @@ public class CustomizableHumanoidModel<T extends HumanoidRenderState> extends En
     }
 
     private void poseBlockingArm(ModelPart arm, boolean isRightArm) {
-        arm.xRot = arm.xRot * 0.5F - 0.9424779F + Mth.clamp(this.head.xRot, -1.3962634F, 0.43633232F);
-        arm.yRot = (isRightArm ? -30.0F : 30.0F) * ((float)Math.PI / 180F) + Mth.clamp(this.head.yRot, (-(float)Math.PI / 6F), ((float)Math.PI / 6F));
+        arm.xRot = arm.xRot * 0.5F - 0.9424779F + Math.clamp(this.head.xRot, -1.3962634F, 0.43633232F);
+        arm.yRot = (isRightArm ? -30.0F : 30.0F) * ((float)Math.PI / 180F) + Math.clamp(this.head.yRot, (-(float)Math.PI / 6F), ((float)Math.PI / 6F));
     }
 
     protected void setupAttackAnimation(T p_361366_) {

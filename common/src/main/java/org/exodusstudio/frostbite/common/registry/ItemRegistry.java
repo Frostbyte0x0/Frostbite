@@ -3,6 +3,7 @@ package org.exodusstudio.frostbite.common.registry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -638,6 +639,6 @@ public class ItemRegistry {
 //                    ));
 
     public static HolderGetter<Block> getRegistrationLookup() {
-        return BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
+        return ((WritableRegistry<Block>) BuiltInRegistries.BLOCK).createRegistrationLookup();
     }
 }
