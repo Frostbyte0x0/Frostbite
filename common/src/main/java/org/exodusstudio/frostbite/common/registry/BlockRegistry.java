@@ -363,9 +363,17 @@ public class BlockRegistry {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_planks")))));
     public static final DeferredBlock<Block> LAVENDER_LEAVES = registerBlock("lavender_leaves",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
-                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_leaves")))) {
-            });
+            () -> new LavenderLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_leaves")))));
+    public static final DeferredBlock<Block> LAVENDER_BERRIES = registerFoodBlock("lavender_berries",
+            () -> new LavenderBerriesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES)
+                    .lightLevel(CaveVines.emission(10))
+                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_berries")))),
+            FoodRegistry.LAVENDER_BERRIES);
+    public static final DeferredBlock<Block> LAVENDER_BERRIES_PLANT = BLOCKS.register("lavender_berries_plant",
+            () -> new LavenderBerriesPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES_PLANT)
+                    .lightLevel(CaveVines.emission(10))
+                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_berries_plant")))));
     public static final DeferredBlock<Block> LAVENDER_SAPLING = registerBlock("lavender_sapling",
             () -> new SaplingBlock(TreeGrowers.LAVENDER, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).noCollision()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_sapling")))));
@@ -483,6 +491,14 @@ public class BlockRegistry {
     public static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
         registerBlockItem(name, toReturn);
+        return toReturn;
+    }
+
+    public static <T extends Block> DeferredBlock<T> registerFoodBlock(String name, Supplier<T> block, net.minecraft.world.food.FoodProperties food) {
+        DeferredBlock<T> toReturn = BLOCKS.register(name, block);
+        ItemRegistry.ITEMS.register(name, id -> new BlockItem(toReturn.get(), new Item.Properties()
+                .food(food)
+                .setId(ResourceKey.create(Registries.ITEM, id))));
         return toReturn;
     }
 

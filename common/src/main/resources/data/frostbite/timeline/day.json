@@ -92,11 +92,11 @@
         },
         {
           "ticks": 13670,
-          "value": 0.26666668
+          "value": 0.34
         },
         {
           "ticks": 22330,
-          "value": 0.26666668
+          "value": 0.34
         }
       ],
       "modifier": "multiply"
@@ -168,11 +168,11 @@
         },
         {
           "ticks": 13670,
-          "value": "#000000"
+          "value": "#08152f"
         },
         {
           "ticks": 22330,
-          "value": "#000000"
+          "value": "#08152f"
         }
       ],
       "modifier": "multiply"
@@ -181,19 +181,19 @@
       "keyframes": [
         {
           "ticks": 730,
-          "value": "#ffffff"
+          "value": "#e8f2ff"
         },
         {
           "ticks": 11270,
-          "value": "#ffffff"
+          "value": "#e8f2ff"
         },
         {
           "ticks": 13140,
-          "value": "#7a7aff"
+          "value": "#7894e0"
         },
         {
           "ticks": 22860,
-          "value": "#7a7aff"
+          "value": "#7894e0"
         }
       ],
       "modifier": "multiply"
@@ -210,11 +210,11 @@
         },
         {
           "ticks": 13140,
-          "value": 0.24
+          "value": 0.34
         },
         {
           "ticks": 22860,
-          "value": 0.24
+          "value": 0.34
         }
       ],
       "modifier": "multiply"

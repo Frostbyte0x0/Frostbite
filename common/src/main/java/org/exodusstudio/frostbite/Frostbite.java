@@ -29,6 +29,7 @@ public final class Frostbite {
         CreativeModeTabRegistry.CREATIVE_MODE_TABS.register();
         MenuTypeRegistry.MENU_TYPES.register();
         FoliagePlacerRegistry.FOLIAGE_PLACER_TYPES.register();
+        TreeDecoratorRegistry.TREE_DECORATOR_TYPES.register();
         FeatureRegistry.FEATURE_TYPES.register();
         StructureRegistry.STRUCTURES.register();
         GameRuleRegistry.GAME_RULES.register();

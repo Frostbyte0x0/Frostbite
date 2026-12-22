@@ -295,7 +295,7 @@ public class ModEvents {
                 serverLevel.setThunderLevel(0.0F);
             }
 
-            WeatherInfo weatherInfo = DataHelper.getWeatherInfo(serverLevel);
+            WeatherInfo weatherInfo = DataHelper.getWeatherInfo(serverLevel).copy();
 
             if (serverLevel.getGameRules().get(GameRules.ADVANCE_WEATHER)) {
                 int i = weatherInfo.snowTime;

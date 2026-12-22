@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "berries=false": {
+      "model": "frostbite:block/lavender_berries"
+    },
+    "berries=true": {
+      "model": "frostbite:block/lavender_berries_grown"
+    }
+  }
+}

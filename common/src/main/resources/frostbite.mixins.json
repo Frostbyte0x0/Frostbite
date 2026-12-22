@@ -22,8 +22,8 @@
     "ServerPlayerMixin"
   ],
   "client": [
-    "CameraMixin",
     "CreativeModeInventoryScreenMixin",
+    "EndRodParticleMixin",
     "EntityRendererMixin",
     "EntityRenderStateMixin",
     "HudMixin",
