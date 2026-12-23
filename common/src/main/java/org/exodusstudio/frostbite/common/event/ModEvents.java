@@ -14,6 +14,10 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerLevel;
@@ -40,6 +44,7 @@ import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.clock.WorldClock;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
@@ -92,6 +97,10 @@ public class ModEvents {
     private static final String WEBBING_TICKS = "frostbite_webbing_ticks";
     private static final String WEBBING_BASE_AMPLIFIER = "frostbite_webbing_base_amplifier";
     private static final float REPEL_RADIUS = 4.0F;
+    private static final long FROSTBITE_MIDNIGHT = 18000L;
+    private static final ResourceKey<WorldClock> FROSTBITE_CLOCK = ResourceKey.create(
+            Registries.WORLD_CLOCK,
+            Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "frostbite"));
 
     public static void init() {
         LifecycleEvent.SERVER_BEFORE_START.register(ModEvents::serverStarted);
@@ -453,6 +462,13 @@ public class ModEvents {
     }
 
     public static void serverTick(MinecraftServer server) {
+        Holder<WorldClock> clock = server.registryAccess().lookupOrThrow(Registries.WORLD_CLOCK)
+                .get(FROSTBITE_CLOCK).orElseThrow();
+        if (server.clockManager().getInstance(clock).totalTicks() != FROSTBITE_MIDNIGHT)
+            server.clockManager().setTotalTicks(clock, FROSTBITE_MIDNIGHT);
+        if (!server.clockManager().getInstance(clock).isPaused())
+            server.clockManager().setPaused(clock, true);
+
         server.getAllLevels().forEach((level) -> {
             HuntersCatalyst.tickFlashDeaggro(level);
             HashMap<UUID, Pair<String, Long>> toRemove = new HashMap<>();
