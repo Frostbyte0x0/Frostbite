@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "frostbite:item/charm_stripped_log"
+    "model": "frostbite:item/stripped_charm_log"
   }
 }

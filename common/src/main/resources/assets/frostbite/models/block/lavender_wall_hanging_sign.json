@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "frostbite:block/lavender_hanging_sign",
+    "particle": "frostbite:block/lavender_wood"
+  }
+}

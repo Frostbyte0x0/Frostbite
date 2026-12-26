@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_2",
+  "textures": {
+    "all": "frostbite:block/charm_hanging_sign",
+    "particle": "frostbite:block/charm_wood"
+  }
+}

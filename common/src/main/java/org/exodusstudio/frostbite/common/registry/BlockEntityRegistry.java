@@ -2,6 +2,8 @@ package org.exodusstudio.frostbite.common.registry;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.ShelfBlockEntity;
+import org.exodusstudio.frostbite.common.block.block_entities.FrostbiteShelfBlockEntity;
 import org.exodusstudio.frostbite.common.registry.deferred.DeferredHolder;
 import org.exodusstudio.frostbite.common.registry.deferred.DeferredRegister;
 import org.exodusstudio.frostbite.Frostbite;
@@ -26,4 +28,11 @@ public class BlockEntityRegistry {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RuneBlockEntity>> RUNE =
             BLOCK_ENTITY_TYPES.register("rune", () -> new BlockEntityType<>
                             (RuneBlockEntity::new, Set.of(BlockRegistry.CHALLENGE_RUNE.get(), BlockRegistry.GUARDING_RUNE.get())));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FrostbiteShelfBlockEntity>> FROSTBITE_SHELF =
+            BLOCK_ENTITY_TYPES.register("frostbite_shelf", () -> new BlockEntityType<>
+                            (FrostbiteShelfBlockEntity::new, Set.of(
+                                    BlockRegistry.MISTY_SHELF.get(),
+                                    BlockRegistry.CHARM_SHELF.get(),
+                                    BlockRegistry.LAVENDER_SHELF.get())));
 }

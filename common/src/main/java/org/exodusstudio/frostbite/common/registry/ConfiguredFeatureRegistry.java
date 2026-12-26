@@ -10,8 +10,6 @@ public class ConfiguredFeatureRegistry {
     public static final ResourceKey<Feature> MISTY_KEY = registerKey("misty");
     public static final ResourceKey<Feature> MISTY_FOLIAGE_KEY = registerKey("misty_foliage");
     public static final ResourceKey<Feature> MEGA_MISTY_KEY = registerKey("mega_misty");
-    public static final ResourceKey<Feature> DIM_KEY = registerKey("dim");
-    public static final ResourceKey<Feature> SILVER_KEY = registerKey("silver");
     public static final ResourceKey<Feature> CHARM_KEY = registerKey("charm");
     public static final ResourceKey<Feature> LAVENDER_KEY = registerKey("lavender");
 

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_unpowered",
+  "textures": {
+    "all": "frostbite:block/lavender_shelf",
+    "particle": "frostbite:block/lavender_shelf"
+  }
+}

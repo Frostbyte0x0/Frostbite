@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "frostbite:block/misty_pressure_plate"
+    },
+    "powered=true": {
+      "model": "frostbite:block/misty_pressure_plate_down"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "frostbite:block/misty_slab"
+    },
+    "type=double": {
+      "model": "frostbite:block/stripped_misty_wood"
+    },
+    "type=top": {
+      "model": "frostbite:block/misty_slab_top"
+    }
+  }
+}

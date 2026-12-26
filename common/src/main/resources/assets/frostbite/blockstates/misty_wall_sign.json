@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "frostbite:block/misty_wall_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "frostbite:block/misty_wall_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "frostbite:block/misty_wall_sign"
+    },
+    "facing=west": {
+      "model": "frostbite:block/misty_wall_sign",
+      "y": 90
+    }
+  }
+}

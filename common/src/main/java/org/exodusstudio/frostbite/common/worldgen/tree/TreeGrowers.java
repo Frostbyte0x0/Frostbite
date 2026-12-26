@@ -9,12 +9,6 @@ public class TreeGrowers {
             WeightedList.of(ConfiguredFeatureRegistry.MISTY_KEY), WeightedList.of(ConfiguredFeatureRegistry.MEGA_MISTY_KEY), WeightedList.of(),
             ConfiguredFeatureRegistry.MISTY_KEY);
 
-    public static final TreeGrower DIM = new TreeGrower(
-            WeightedList.of(ConfiguredFeatureRegistry.DIM_KEY), WeightedList.of(), WeightedList.of(), ConfiguredFeatureRegistry.DIM_KEY);
-
-    public static final TreeGrower SILVER = new TreeGrower(
-            WeightedList.of(ConfiguredFeatureRegistry.SILVER_KEY), WeightedList.of(), WeightedList.of(), ConfiguredFeatureRegistry.SILVER_KEY);
-
     public static final TreeGrower CHARM = new TreeGrower(
             WeightedList.of(ConfiguredFeatureRegistry.CHARM_KEY), WeightedList.of(), WeightedList.of(), ConfiguredFeatureRegistry.CHARM_KEY);
 

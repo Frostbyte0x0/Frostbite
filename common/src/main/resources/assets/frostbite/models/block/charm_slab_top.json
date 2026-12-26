@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "frostbite:block/charm_planks",
+    "side": "frostbite:block/charm_planks",
+    "top": "frostbite:block/charm_planks"
+  }
+}

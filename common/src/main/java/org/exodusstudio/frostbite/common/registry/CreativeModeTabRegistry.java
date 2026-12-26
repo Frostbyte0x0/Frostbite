@@ -1,12 +1,12 @@
 package org.exodusstudio.frostbite.common.registry;
 
+import dev.architectury.registry.CreativeTabRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import dev.architectury.registry.CreativeTabRegistry;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import org.exodusstudio.frostbite.common.registry.deferred.DeferredRegister;
 import org.exodusstudio.frostbite.Frostbite;
+import org.exodusstudio.frostbite.common.registry.deferred.DeferredRegister;
 
 public class CreativeModeTabRegistry {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
@@ -193,14 +193,25 @@ public class CreativeModeTabRegistry {
 
                     // MISTY WOOD
                     output.accept(BlockRegistry.MISTY_LOG);
-                    output.accept(BlockRegistry.FROZEN_MISTY_LOG);
+//                    output.accept(BlockRegistry.FROZEN_MISTY_LOG);
                     output.accept(BlockRegistry.MISTY_WOOD);
                     output.accept(BlockRegistry.STRIPPED_MISTY_LOG);
                     output.accept(BlockRegistry.STRIPPED_MISTY_WOOD);
                     output.accept(BlockRegistry.MISTY_PLANKS);
+                    output.accept(BlockRegistry.MISTY_STAIRS);
+                    output.accept(BlockRegistry.MISTY_SLAB);
+                    output.accept(BlockRegistry.MISTY_FENCE);
+                    output.accept(BlockRegistry.MISTY_FENCE_GATE);
+                    output.accept(BlockRegistry.MISTY_DOOR);
+                    output.accept(BlockRegistry.MISTY_TRAPDOOR);
+                    output.accept(BlockRegistry.MISTY_PRESSURE_PLATE);
+                    output.accept(BlockRegistry.MISTY_BUTTON);
                     output.accept(BlockRegistry.MISTY_LEAVES);
                     output.accept(BlockRegistry.MISTY_BERRY_LEAVES);
                     output.accept(BlockRegistry.MISTY_SAPLING);
+                    output.accept(BlockRegistry.MISTY_SHELF);
+                    output.accept(BlockRegistry.MISTY_SIGN);
+                    output.accept(BlockRegistry.MISTY_HANGING_SIGN);
                     output.accept(BlockRegistry.MISTY_GRASS);
                     output.accept(BlockRegistry.SNOWY_MISTY_GRASS);
 
@@ -210,22 +221,20 @@ public class CreativeModeTabRegistry {
                     output.accept(BlockRegistry.STRIPPED_CHARM_LOG);
                     output.accept(BlockRegistry.STRIPPED_CHARM_WOOD);
                     output.accept(BlockRegistry.CHARM_PLANKS);
+                    output.accept(BlockRegistry.CHARM_STAIRS);
+                    output.accept(BlockRegistry.CHARM_SLAB);
+                    output.accept(BlockRegistry.CHARM_FENCE);
+                    output.accept(BlockRegistry.CHARM_FENCE_GATE);
+                    output.accept(BlockRegistry.CHARM_DOOR);
+                    output.accept(BlockRegistry.CHARM_TRAPDOOR);
+                    output.accept(BlockRegistry.CHARM_PRESSURE_PLATE);
+                    output.accept(BlockRegistry.CHARM_BUTTON);
                     output.accept(BlockRegistry.CHARM_LEAVES);
                     output.accept(BlockRegistry.FLOWERING_CHARM_LEAVES);
                     output.accept(BlockRegistry.CHARM_SAPLING);
-
-                    output.accept(BlockRegistry.GIANT_REED);
-                    output.accept(BlockRegistry.MISTY_TALL_GRASS);
-                    output.accept(BlockRegistry.GLIMMERING_BUSH);
-                    output.accept(BlockRegistry.GRASSY_GLIMMERING_BUSH);
-                    output.accept(BlockRegistry.SNOWY_FERN);
-
-                    // MOSSY CHARM WOOD
-                    output.accept(BlockRegistry.MOSSY_CHARM_LOG);
-                    output.accept(BlockRegistry.MOSSY_CHARM_WOOD);
-                    output.accept(BlockRegistry.MOSSY_STRIPPED_CHARM_LOG);
-                    output.accept(BlockRegistry.MOSSY_STRIPPED_CHARM_WOOD);
-                    output.accept(BlockRegistry.MOSSY_CHARM_PLANKS);
+                    output.accept(BlockRegistry.CHARM_SHELF);
+                    output.accept(BlockRegistry.CHARM_SIGN);
+                    output.accept(BlockRegistry.CHARM_HANGING_SIGN);
 
                     // LAVENDER WOOD
                     output.accept(BlockRegistry.LAVENDER_LOG);
@@ -233,36 +242,25 @@ public class CreativeModeTabRegistry {
                     output.accept(BlockRegistry.STRIPPED_LAVENDER_LOG);
                     output.accept(BlockRegistry.STRIPPED_LAVENDER_WOOD);
                     output.accept(BlockRegistry.LAVENDER_PLANKS);
+                    output.accept(BlockRegistry.LAVENDER_STAIRS);
+                    output.accept(BlockRegistry.LAVENDER_SLAB);
+                    output.accept(BlockRegistry.LAVENDER_FENCE);
+                    output.accept(BlockRegistry.LAVENDER_FENCE_GATE);
+                    output.accept(BlockRegistry.LAVENDER_DOOR);
+                    output.accept(BlockRegistry.LAVENDER_TRAPDOOR);
+                    output.accept(BlockRegistry.LAVENDER_PRESSURE_PLATE);
+                    output.accept(BlockRegistry.LAVENDER_BUTTON);
+                    output.accept(BlockRegistry.LAVENDER_SAPLING);
                     output.accept(BlockRegistry.LAVENDER_LEAVES);
                     output.accept(BlockRegistry.LAVENDER_BERRIES);
-                    output.accept(BlockRegistry.LAVENDER_SAPLING);
+                    output.accept(BlockRegistry.LAVENDER_SHELF);
+                    output.accept(BlockRegistry.LAVENDER_SIGN);
+                    output.accept(BlockRegistry.LAVENDER_HANGING_SIGN);
 
-                    // SHINNING CEDAR WOOD
-                    output.accept(BlockRegistry.SHINNING_CEDAR_LOG);
-                    output.accept(BlockRegistry.SHINNING_CEDAR_WOOD);
-                    output.accept(BlockRegistry.STRIPPED_SHINNING_CEDAR_LOG);
-                    output.accept(BlockRegistry.STRIPPED_SHINNING_CEDAR_WOOD);
-                    output.accept(BlockRegistry.SHINNING_CEDAR_PLANKS);
-                    output.accept(BlockRegistry.SHINNING_CEDAR_LEAVES);
-                    output.accept(BlockRegistry.SHINNING_CEDAR_SAPLING);
-
-                    // DIM WOOD
-                    output.accept(BlockRegistry.DIM_LOG);
-                    output.accept(BlockRegistry.DIM_WOOD);
-                    output.accept(BlockRegistry.STRIPPED_DIM_LOG);
-                    output.accept(BlockRegistry.STRIPPED_DIM_WOOD);
-                    output.accept(BlockRegistry.DIM_PLANKS);
-                    output.accept(BlockRegistry.DIM_LEAVES);
-                    output.accept(BlockRegistry.DIM_SAPLING);
-
-                    // SILVER WOOD
-                    output.accept(BlockRegistry.SILVER_LOG);
-                    output.accept(BlockRegistry.SILVER_WOOD);
-                    output.accept(BlockRegistry.STRIPPED_SILVER_LOG);
-                    output.accept(BlockRegistry.STRIPPED_SILVER_WOOD);
-                    output.accept(BlockRegistry.SILVER_PLANKS);
-                    output.accept(BlockRegistry.SILVER_LEAVES);
-                    output.accept(BlockRegistry.SILVER_SAPLING);
+                    output.accept(BlockRegistry.MISTY_TALL_GRASS);
+                    output.accept(BlockRegistry.GLIMMERING_BUSH);
+                    output.accept(BlockRegistry.GRASSY_GLIMMERING_BUSH);
+                    output.accept(BlockRegistry.SNOWY_FERN);
 
                     output.accept(ItemRegistry.CONFETTI_POPPER);
                     output.accept(ItemRegistry.THERMAL_LENS);
@@ -297,9 +295,6 @@ public class CreativeModeTabRegistry {
 
                     output.accept(BlockRegistry.WEAVING_TABLE);
                     output.accept(BlockRegistry.CONTRACT_TABLE);
-                    output.accept(BlockRegistry.SMALL_HEATER_BLOCK);
-                    output.accept(BlockRegistry.MEDIUM_HEATER_BLOCK);
-                    output.accept(BlockRegistry.BIG_HEATER_BLOCK);
 
                     output.accept(BlockRegistry.GUARDING_RUNE);
                     output.accept(BlockRegistry.CHALLENGE_RUNE);

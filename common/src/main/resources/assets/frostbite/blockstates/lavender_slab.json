@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "frostbite:block/lavender_slab"
+    },
+    "type=double": {
+      "model": "frostbite:block/stripped_lavender_wood"
+    },
+    "type=top": {
+      "model": "frostbite:block/lavender_slab_top"
+    }
+  }
+}

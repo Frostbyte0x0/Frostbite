@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "frostbite:block/charm_slab"
+    },
+    "type=double": {
+      "model": "frostbite:block/stripped_charm_wood"
+    },
+    "type=top": {
+      "model": "frostbite:block/charm_slab_top"
+    }
+  }
+}

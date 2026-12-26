@@ -33,7 +33,7 @@
   },
   "stump_decorators": [],
   "trunk_provider": {
-    "id": "frostbite:mossy_charm_log",
+    "id": "frostbite:charm_log",
     "properties": {
       "axis": "y"
     }

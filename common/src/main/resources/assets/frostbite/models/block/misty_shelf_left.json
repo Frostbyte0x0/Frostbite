@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_left",
+  "textures": {
+    "all": "frostbite:block/misty_shelf",
+    "particle": "frostbite:block/misty_shelf"
+  }
+}

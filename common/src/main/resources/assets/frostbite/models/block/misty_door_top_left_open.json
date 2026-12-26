@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left_open",
+  "textures": {
+    "bottom": "frostbite:block/misty_door_bottom",
+    "top": "frostbite:block/misty_door_top"
+  }
+}

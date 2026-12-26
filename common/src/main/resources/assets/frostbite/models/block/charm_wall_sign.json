@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "frostbite:block/charm_sign",
+    "particle": "frostbite:block/charm_wood"
+  }
+}

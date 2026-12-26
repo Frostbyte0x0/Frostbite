@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_3",
+  "textures": {
+    "all": "frostbite:block/lavender_sign",
+    "particle": "frostbite:block/lavender_wood"
+  }
+}

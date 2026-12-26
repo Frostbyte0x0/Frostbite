@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "frostbite:block/charm_pressure_plate"
+    },
+    "powered=true": {
+      "model": "frostbite:block/charm_pressure_plate_down"
+    }
+  }
+}
