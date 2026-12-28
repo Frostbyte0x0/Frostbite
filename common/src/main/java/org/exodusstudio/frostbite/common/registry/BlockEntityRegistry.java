@@ -2,14 +2,10 @@ package org.exodusstudio.frostbite.common.registry;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.ShelfBlockEntity;
-import org.exodusstudio.frostbite.common.block.block_entities.FrostbiteShelfBlockEntity;
+import org.exodusstudio.frostbite.Frostbite;
+import org.exodusstudio.frostbite.common.block.block_entities.*;
 import org.exodusstudio.frostbite.common.registry.deferred.DeferredHolder;
 import org.exodusstudio.frostbite.common.registry.deferred.DeferredRegister;
-import org.exodusstudio.frostbite.Frostbite;
-import org.exodusstudio.frostbite.common.block.block_entities.LodestarBlockEntity;
-import org.exodusstudio.frostbite.common.block.block_entities.RuneBlockEntity;
-import org.exodusstudio.frostbite.common.block.block_entities.DecipheringTableBlockEntity;
 
 import java.util.Set;
 
@@ -35,4 +31,24 @@ public class BlockEntityRegistry {
                                     BlockRegistry.MISTY_SHELF.get(),
                                     BlockRegistry.CHARM_SHELF.get(),
                                     BlockRegistry.LAVENDER_SHELF.get())));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FrostbiteSignBlockEntity>> FROSTBITE_SIGN =
+            BLOCK_ENTITY_TYPES.register("frostbite_sign", () -> new BlockEntityType<>
+                            (FrostbiteSignBlockEntity::new, Set.of(
+                                    BlockRegistry.MISTY_SIGN.get(),
+                                    BlockRegistry.CHARM_SIGN.get(),
+                                    BlockRegistry.LAVENDER_SIGN.get(),
+                                    BlockRegistry.MISTY_WALL_SIGN.get(),
+                                    BlockRegistry.CHARM_WALL_SIGN.get(),
+                                    BlockRegistry.LAVENDER_WALL_SIGN.get())));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FrostbiteHangingSignBlockEntity>> FROSTBITE_HANGING_SIGN =
+            BLOCK_ENTITY_TYPES.register("frostbite_hanging_sign", () -> new BlockEntityType<>
+                            (FrostbiteHangingSignBlockEntity::new, Set.of(
+                                    BlockRegistry.MISTY_HANGING_SIGN.get(),
+                                    BlockRegistry.CHARM_HANGING_SIGN.get(),
+                                    BlockRegistry.LAVENDER_HANGING_SIGN.get(),
+                                    BlockRegistry.MISTY_WALL_HANGING_SIGN.get(),
+                                    BlockRegistry.CHARM_WALL_HANGING_SIGN.get(),
+                                    BlockRegistry.LAVENDER_WALL_HANGING_SIGN.get())));
 }

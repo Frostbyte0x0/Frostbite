@@ -88,7 +88,7 @@ public class FrostbiteShelfBlockEntity extends BlockEntity implements ListBacked
                 this.level.gameEvent(event, this.worldPosition, GameEvent.Context.of(this.getBlockState()));
             }
 
-            this.getLevel().sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
+            this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
         }
 
     }
@@ -121,5 +121,9 @@ public class FrostbiteShelfBlockEntity extends BlockEntity implements ListBacked
 
     public float getVisualRotationYInDegrees() {
         return this.getBlockState().getValue(ShelfBlock.FACING).getOpposite().toYRot();
+    }
+
+    public boolean getAlignItemsToBottom() {
+        return this.alignItemsToBottom;
     }
 }

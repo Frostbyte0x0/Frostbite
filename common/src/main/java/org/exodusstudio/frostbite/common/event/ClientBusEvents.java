@@ -16,8 +16,7 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.Identifier;
 import org.exodusstudio.frostbite.Frostbite;
 import org.exodusstudio.frostbite.client.overlays.FlashbangOverlay;
-import org.exodusstudio.frostbite.common.block.renderers.LodestarRenderer;
-import org.exodusstudio.frostbite.common.block.renderers.RuneRenderer;
+import org.exodusstudio.frostbite.common.block.renderers.*;
 import org.exodusstudio.frostbite.common.entity.client.layers.ModModelLayers;
 import org.exodusstudio.frostbite.common.entity.client.models.*;
 import org.exodusstudio.frostbite.common.entity.client.renderers.*;
@@ -25,7 +24,6 @@ import org.exodusstudio.frostbite.common.entity.client.states.StateRenderState;
 import org.exodusstudio.frostbite.common.entity.custom.helper.StateMonsterEntity;
 import org.exodusstudio.frostbite.common.registry.BlockEntityRegistry;
 import org.exodusstudio.frostbite.common.registry.EntityRegistry;
-import org.exodusstudio.frostbite.common.util.ModItemProperties;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.function.BiConsumer;
@@ -82,11 +80,13 @@ public class ClientBusEvents {
         EntityRendererRegistry.register(EntityRegistry.HEAVY_GUARD, renderer(HeavyGuardModel.class, "heavy_guard", ModModelLayers.HEAVY_GUARD));
         EntityRendererRegistry.register(EntityRegistry.RANGED_GUARD, RangedGuardRenderer::new);
         EntityRendererRegistry.register(EntityRegistry.PLAYER_ILLUSION, PlayerIllusionRenderer::new);
+        EntityRendererRegistry.register(EntityRegistry.CURSE_BALL, CurseBallRenderer::new);
 
         BlockEntityRendererRegistry.register(BlockEntityRegistry.LODESTAR.get(), LodestarRenderer::new);
         BlockEntityRendererRegistry.register(BlockEntityRegistry.RUNE.get(), RuneRenderer::new);
-        EntityRendererRegistry.register(EntityRegistry.CURSE_BALL, CurseBallRenderer::new);
-        ModItemProperties.addCustomItemProperties();
+        BlockEntityRendererRegistry.register(BlockEntityRegistry.FROSTBITE_SHELF.get(), FrostbiteShelfRenderer::new);
+        BlockEntityRendererRegistry.register(BlockEntityRegistry.FROSTBITE_SIGN.get(), FrostbiteStandingSignRenderer::new);
+        BlockEntityRendererRegistry.register(BlockEntityRegistry.FROSTBITE_HANGING_SIGN.get(), FrostbiteHangingSignRenderer::new);
     }
 
     public static EntityRendererProvider<StateMonsterEntity> renderer(

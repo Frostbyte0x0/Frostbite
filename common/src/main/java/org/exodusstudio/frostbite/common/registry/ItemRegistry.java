@@ -1,6 +1,7 @@
 package org.exodusstudio.frostbite.common.registry;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.WritableRegistry;
@@ -11,9 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.DeathProtection;
 import net.minecraft.world.item.component.Tool;
@@ -22,6 +21,7 @@ import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.exodusstudio.frostbite.common.item.BottleItem;
 import org.exodusstudio.frostbite.common.registry.deferred.DeferredItem;
 import org.exodusstudio.frostbite.common.registry.deferred.DeferredRegister;
 import org.exodusstudio.frostbite.Frostbite;
@@ -172,21 +172,6 @@ public class ItemRegistry {
     public static final DeferredItem<Item> FROZEN_PLATING_LINING_BOOTS = ITEMS.register("frozen_plating_lining_boots",
             (id) -> new LiningItem(LiningMaterials.FROZEN_PLATING, ArmorType.BOOTS,
                     new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
-
-
-//    public static final DeferredItem<Item> STUNNING_BELL =
-//            ITEMS.register("stunning_bell", (id) -> new StunningBellItem(new Item.Properties()
-//                    .stacksTo(1)
-//                    .setId(ResourceKey.create(Registries.ITEM, id))));
-
-//    public static final DeferredItem<Item> ICE_HAMMER =
-//            ITEMS.register("ice_hammer", (id) -> new IceHammerItem(new Item.Properties()
-//                    .stacksTo(1)
-//                    .attributes(IceHammerItem.createAttributes())
-//                    .component(DataComponents.TOOL, IceHammerItem.createToolProperties())
-//                    .component(DataComponentTypeRegistry.MAP_STRING_INT.get(), new MapStringIntData(Map.of("charge", 0)))
-//                    .durability(500)
-//                    .setId(ResourceKey.create(Registries.ITEM, id))));
 
 
     public static final DeferredItem<Item> MAGIC_DUST =
@@ -493,6 +478,49 @@ public class ItemRegistry {
                                     .setId(ResourceKey.create(Registries.ITEM, id))));
                         }
                     }));
+
+
+    public static final DeferredItem<Item> MISTY_SIGN = ITEMS.register("misty_sign",
+            (id) -> new StandingAndWallBlockItem(
+                    BlockRegistry.MISTY_SIGN.get(),
+                    BlockRegistry.MISTY_WALL_SIGN.get(),
+                    Direction.DOWN,
+                    new Item.Properties().stacksTo(16)
+                    .setId(ResourceKey.create(Registries.ITEM, id))));
+    public static final DeferredItem<Item> CHARM_SIGN = ITEMS.register("charm_sign",
+            (id) -> new StandingAndWallBlockItem(
+                    BlockRegistry.CHARM_SIGN.get(),
+                    BlockRegistry.CHARM_WALL_SIGN.get(),
+                    Direction.DOWN,
+                    new Item.Properties().stacksTo(16)
+                    .setId(ResourceKey.create(Registries.ITEM, id))));
+    public static final DeferredItem<Item> LAVENDER_SIGN = ITEMS.register("lavender_sign",
+            (id) -> new StandingAndWallBlockItem(
+                    BlockRegistry.LAVENDER_SIGN.get(),
+                    BlockRegistry.LAVENDER_WALL_SIGN.get(),
+                    Direction.DOWN,
+                    new Item.Properties().stacksTo(16)
+                    .setId(ResourceKey.create(Registries.ITEM, id))));
+
+    public static final DeferredItem<Item> MISTY_HANGING_SIGN = ITEMS.register("misty_hanging_sign",
+            (id) -> new HangingSignItem(
+                    BlockRegistry.MISTY_HANGING_SIGN.get(),
+                    BlockRegistry.MISTY_WALL_HANGING_SIGN.get(),
+                    new Item.Properties().stacksTo(16)
+                    .setId(ResourceKey.create(Registries.ITEM, id))));
+    public static final DeferredItem<Item> CHARM_HANGING_SIGN = ITEMS.register("charm_hanging_sign",
+            (id) -> new HangingSignItem(
+                    BlockRegistry.CHARM_HANGING_SIGN.get(),
+                    BlockRegistry.CHARM_WALL_HANGING_SIGN.get(),
+                    new Item.Properties().stacksTo(16)
+                    .setId(ResourceKey.create(Registries.ITEM, id))));
+    public static final DeferredItem<Item> LAVENDER_HANGING_SIGN = ITEMS.register("lavender_hanging_sign",
+            (id) -> new HangingSignItem(
+                    BlockRegistry.LAVENDER_HANGING_SIGN.get(),
+                    BlockRegistry.LAVENDER_WALL_HANGING_SIGN.get(),
+                    new Item.Properties().stacksTo(16)
+                    .setId(ResourceKey.create(Registries.ITEM, id))));
+
 
     public static final DeferredItem<Item> CURSED_HELMET = ITEMS.register("cursed_helmet",
             (id) -> new Item(new Item.Properties().humanoidArmor(ArmorMaterials.DIAMOND, ArmorType.HELMET)

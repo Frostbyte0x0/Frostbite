@@ -3,6 +3,7 @@ package org.exodusstudio.frostbite.common.registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
@@ -192,6 +193,8 @@ public class BlockRegistry {
 
 
     // MISTY WOOD
+    public static final WoodType MISTY = new WoodType("misty", BlockSetType.DEFAULT_WOOD);
+
     public static final DeferredBlock<Block> MISTY_LOG = registerBlock("misty_log",
             () -> new FrostbiteWoodBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_log")))));
@@ -220,7 +223,7 @@ public class BlockRegistry {
             () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_fence")))));
     public static final DeferredBlock<Block> MISTY_FENCE_GATE = registerBlock("misty_fence_gate",
-            () -> new FenceGateBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
+            () -> new FenceGateBlock(MISTY, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_fence_gate")))));
     public static final DeferredBlock<Block> MISTY_DOOR = registerBlock("misty_door",
             () -> new DoorBlock(BlockSetType.DEFAULT_WOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
@@ -246,18 +249,18 @@ public class BlockRegistry {
     public static final DeferredBlock<Block> MISTY_SHELF = registerBlock("misty_shelf",
             () -> new FrostbiteShelfBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SHELF)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_shelf")))));
-    public static final DeferredBlock<Block> MISTY_SIGN = registerBlock("misty_sign",
-            () -> new StandingSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
+    public static final DeferredBlock<Block> MISTY_SIGN = BLOCKS.register("misty_sign",
+            () -> new FrostbiteStandingSignBlock(MISTY, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_sign")))));
-    public static final DeferredBlock<Block> MISTY_WALL_SIGN = registerBlock("misty_wall_sign",
-            () -> new WallSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
+    public static final DeferredBlock<Block> MISTY_WALL_SIGN = BLOCKS.register("misty_wall_sign",
+            () -> new FrostbiteWallSignBlock(MISTY, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
                     .overrideDescription(MISTY_SIGN.get().getDescriptionId())
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_wall_sign")))));
-    public static final DeferredBlock<Block> MISTY_HANGING_SIGN = registerBlock("misty_hanging_sign",
-            () -> new CeilingHangingSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
+    public static final DeferredBlock<Block> MISTY_HANGING_SIGN = BLOCKS.register("misty_hanging_sign",
+            () -> new FrostbiteCeilingHangingSignBlock(MISTY, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_hanging_sign")))));
-    public static final DeferredBlock<Block> MISTY_WALL_HANGING_SIGN = registerBlock("misty_wall_hanging_sign",
-            () -> new WallHangingSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
+    public static final DeferredBlock<Block> MISTY_WALL_HANGING_SIGN = BLOCKS.register("misty_wall_hanging_sign",
+            () -> new FrostbiteWallHangingSignBlock(MISTY, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
                     .overrideDescription(MISTY_HANGING_SIGN.get().getDescriptionId())
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "misty_wall_hanging_sign")))));
     public static final DeferredBlock<Block> MISTY_GRASS = registerBlock("misty_grass",
@@ -272,6 +275,8 @@ public class BlockRegistry {
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "snowy_misty_grass")))));
 
     // CHARM WOOD
+    public static final WoodType CHARM = new WoodType("charm", BlockSetType.DEFAULT_WOOD);
+
     public static final DeferredBlock<Block> CHARM_LOG = registerBlock("charm_log",
             () -> new FrostbiteWoodBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "charm_log")))));
@@ -297,7 +302,7 @@ public class BlockRegistry {
             () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "charm_fence")))));
     public static final DeferredBlock<Block> CHARM_FENCE_GATE = registerBlock("charm_fence_gate",
-            () -> new FenceGateBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
+            () -> new FenceGateBlock(CHARM, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "charm_fence_gate")))));
     public static final DeferredBlock<Block> CHARM_DOOR = registerBlock("charm_door",
             () -> new DoorBlock(BlockSetType.DEFAULT_WOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
@@ -323,23 +328,25 @@ public class BlockRegistry {
     public static final DeferredBlock<Block> CHARM_SHELF = registerBlock("charm_shelf",
             () -> new FrostbiteShelfBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SHELF)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "charm_shelf")))));
-    public static final DeferredBlock<Block> CHARM_SIGN = registerBlock("charm_sign",
-            () -> new StandingSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
+    public static final DeferredBlock<Block> CHARM_SIGN = BLOCKS.register("charm_sign",
+            () -> new FrostbiteStandingSignBlock(CHARM, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "charm_sign")))));
-    public static final DeferredBlock<Block> CHARM_WALL_SIGN = registerBlock("charm_wall_sign",
-            () -> new WallSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
+    public static final DeferredBlock<Block> CHARM_WALL_SIGN = BLOCKS.register("charm_wall_sign",
+            () -> new FrostbiteWallSignBlock(CHARM, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
                     .overrideDescription(CHARM_SIGN.get().getDescriptionId())
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "charm_wall_sign")))));
-    public static final DeferredBlock<Block> CHARM_HANGING_SIGN = registerBlock("charm_hanging_sign",
-            () -> new CeilingHangingSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
+    public static final DeferredBlock<Block> CHARM_HANGING_SIGN = BLOCKS.register("charm_hanging_sign",
+            () -> new FrostbiteCeilingHangingSignBlock(CHARM, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "charm_hanging_sign")))));
-    public static final DeferredBlock<Block> CHARM_WALL_HANGING_SIGN = registerBlock("charm_wall_hanging_sign",
-            () -> new WallHangingSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
+    public static final DeferredBlock<Block> CHARM_WALL_HANGING_SIGN = BLOCKS.register("charm_wall_hanging_sign",
+            () -> new FrostbiteWallHangingSignBlock(CHARM, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
                     .overrideDescription(CHARM_HANGING_SIGN.get().getDescriptionId())
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "charm_wall_hanging_sign")))));
 
 
     // LAVENDER WOOD
+    public static final WoodType LAVENDER = new WoodType("lavender", BlockSetType.DEFAULT_WOOD);
+
     public static final DeferredBlock<Block> LAVENDER_LOG = registerBlock("lavender_log",
             () -> new FrostbiteWoodBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_log")))));
@@ -365,7 +372,7 @@ public class BlockRegistry {
             () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_fence")))));
     public static final DeferredBlock<Block> LAVENDER_FENCE_GATE = registerBlock("lavender_fence_gate",
-            () -> new FenceGateBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
+            () -> new FenceGateBlock(LAVENDER, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_fence_gate")))));
     public static final DeferredBlock<Block> LAVENDER_DOOR = registerBlock("lavender_door",
             () -> new DoorBlock(BlockSetType.DEFAULT_WOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
@@ -397,18 +404,18 @@ public class BlockRegistry {
     public static final DeferredBlock<Block> LAVENDER_SHELF = registerBlock("lavender_shelf",
             () -> new FrostbiteShelfBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SHELF)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_shelf")))));
-    public static final DeferredBlock<Block> LAVENDER_SIGN = registerBlock("lavender_sign",
-            () -> new StandingSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
+    public static final DeferredBlock<Block> LAVENDER_SIGN = BLOCKS.register("lavender_sign",
+            () -> new FrostbiteStandingSignBlock(LAVENDER, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_sign")))));
-    public static final DeferredBlock<Block> LAVENDER_WALL_SIGN = registerBlock("lavender_wall_sign",
-            () -> new WallSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
+    public static final DeferredBlock<Block> LAVENDER_WALL_SIGN = BLOCKS.register("lavender_wall_sign",
+            () -> new FrostbiteWallSignBlock(LAVENDER, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
                     .overrideDescription(LAVENDER_SIGN.get().getDescriptionId())
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_wall_sign")))));
-    public static final DeferredBlock<Block> LAVENDER_HANGING_SIGN = registerBlock("lavender_hanging_sign",
-            () -> new CeilingHangingSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
+    public static final DeferredBlock<Block> LAVENDER_HANGING_SIGN = BLOCKS.register("lavender_hanging_sign",
+            () -> new FrostbiteCeilingHangingSignBlock(LAVENDER, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_hanging_sign")))));
-    public static final DeferredBlock<Block> LAVENDER_WALL_HANGING_SIGN = registerBlock("lavender_wall_hanging_sign",
-            () -> new WallHangingSignBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
+    public static final DeferredBlock<Block> LAVENDER_WALL_HANGING_SIGN = BLOCKS.register("lavender_wall_hanging_sign",
+            () -> new FrostbiteWallHangingSignBlock(LAVENDER, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)
                     .overrideDescription(LAVENDER_HANGING_SIGN.get().getDescriptionId())
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Frostbite.MOD_ID, "lavender_wall_hanging_sign")))));
 
@@ -487,7 +494,7 @@ public class BlockRegistry {
         return toReturn;
     }
 
-    public static <T extends Block> DeferredBlock<T> registerFoodBlock(String name, Supplier<T> block, net.minecraft.world.food.FoodProperties food) {
+    public static <T extends Block> DeferredBlock<T> registerFoodBlock(String name, Supplier<T> block, FoodProperties food) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
         ItemRegistry.ITEMS.register(name, id -> new BlockItem(toReturn.get(), new Item.Properties()
                 .food(food)

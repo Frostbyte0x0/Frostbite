@@ -210,8 +210,8 @@ public class CreativeModeTabRegistry {
                     output.accept(BlockRegistry.MISTY_BERRY_LEAVES);
                     output.accept(BlockRegistry.MISTY_SAPLING);
                     output.accept(BlockRegistry.MISTY_SHELF);
-                    output.accept(BlockRegistry.MISTY_SIGN);
-                    output.accept(BlockRegistry.MISTY_HANGING_SIGN);
+                    output.accept(ItemRegistry.MISTY_SIGN);
+                    output.accept(ItemRegistry.MISTY_HANGING_SIGN);
                     output.accept(BlockRegistry.MISTY_GRASS);
                     output.accept(BlockRegistry.SNOWY_MISTY_GRASS);
 
@@ -233,8 +233,8 @@ public class CreativeModeTabRegistry {
                     output.accept(BlockRegistry.FLOWERING_CHARM_LEAVES);
                     output.accept(BlockRegistry.CHARM_SAPLING);
                     output.accept(BlockRegistry.CHARM_SHELF);
-                    output.accept(BlockRegistry.CHARM_SIGN);
-                    output.accept(BlockRegistry.CHARM_HANGING_SIGN);
+                    output.accept(ItemRegistry.CHARM_SIGN);
+                    output.accept(ItemRegistry.CHARM_HANGING_SIGN);
 
                     // LAVENDER WOOD
                     output.accept(BlockRegistry.LAVENDER_LOG);
@@ -254,8 +254,8 @@ public class CreativeModeTabRegistry {
                     output.accept(BlockRegistry.LAVENDER_LEAVES);
                     output.accept(BlockRegistry.LAVENDER_BERRIES);
                     output.accept(BlockRegistry.LAVENDER_SHELF);
-                    output.accept(BlockRegistry.LAVENDER_SIGN);
-                    output.accept(BlockRegistry.LAVENDER_HANGING_SIGN);
+                    output.accept(ItemRegistry.LAVENDER_SIGN);
+                    output.accept(ItemRegistry.LAVENDER_HANGING_SIGN);
 
                     output.accept(BlockRegistry.MISTY_TALL_GRASS);
                     output.accept(BlockRegistry.GLIMMERING_BUSH);
