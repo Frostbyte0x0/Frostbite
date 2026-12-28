@@ -33,6 +33,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityEquipment;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -662,11 +663,12 @@ public class ClientEvents {
             if (inFrostbite == frostbiteComplementarySettingsApplied) return;
 
             if (inFrostbite) {
+                int fogEndDistance = getComplementaryFogEndDistance(minecraft);
                 Properties currentSettings = captureShaderPackSettings(iris);
                 if (currentSettings == null) return;
 
                 Properties frostbiteSettings = new Properties();
-                applyFrostbiteShaderSettings(frostbiteSettings, currentSettings);
+                applyFrostbiteShaderSettings(frostbiteSettings, currentSettings, fogEndDistance);
 
                 reloadShaderPack(iris, frostbiteSettings);
                 originalComplementarySettings = currentSettings;
@@ -697,6 +699,13 @@ public class ClientEvents {
             originalComplementarySettings = null;
             frostbiteComplementarySettingsApplied = false;
         }
+    }
+
+    private static int getComplementaryFogEndDistance(Minecraft minecraft) {
+        float partialTick = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        float fogEndDistance = minecraft.gameRenderer.mainCamera().attributeProbe()
+                .getValue(EnvironmentAttributes.FOG_END_DISTANCE, partialTick);
+        return Math.max(1, Math.round(fogEndDistance / 5.0F) * 5);
     }
 
     private static Class<?> getIrisClass() {
@@ -743,12 +752,14 @@ public class ClientEvents {
         iris.getMethod("reload").invoke(null);
     }
 
-    private static void applyFrostbiteShaderSettings(Properties settings, Properties supportedSettings) {
+    private static void applyFrostbiteShaderSettings(Properties settings, Properties supportedSettings, int fogEndDistance) {
+        settings.putAll(supportedSettings);
         settings.setProperty("AMBIENT_MULT", "200");
         settings.setProperty("ATM_COLOR_MULTS", "true");
-        settings.setProperty("ATM_FOG_MULT", "0.95");
-        settings.setProperty("ATM_FOG_DISTANCE", "10");
-        settings.setProperty("ATM_FOG_ALTITUDE", "100");
+        settings.setProperty("ATM_FOG_MULT", "2");
+        settings.setProperty("ATM_FOG_DISTANCE", Float.toString(Math.max(0.1F, fogEndDistance / 70.0F)));
+        settings.setProperty("ATM_FOG_ALTITUDE", "300");
+        settings.setProperty("BORDER_FOG", "true");
         settings.setProperty("ATM_MORNING_B", "2.00");
         settings.setProperty("ATM_NIGHT_B", "2.00");
         settings.setProperty("ATM_NOON_B", "2.00");
