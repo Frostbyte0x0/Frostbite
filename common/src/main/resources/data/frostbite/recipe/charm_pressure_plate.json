@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "frostbite:charm_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "frostbite:charm_pressure_plate"
+  }
+}

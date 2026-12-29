@@ -14,7 +14,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.ShelfBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
@@ -109,7 +108,7 @@ public class FrostbiteShelfBlock extends ShelfBlock {
         boolean anySwapped = false;
 
         for (int shelfPartIndex = 0; shelfPartIndex < connectedBlocks.size(); shelfPartIndex++) {
-            ShelfBlockEntity shelfPart = (ShelfBlockEntity)level.getBlockEntity(connectedBlocks.get(shelfPartIndex));
+            FrostbiteShelfBlockEntity shelfPart = (FrostbiteShelfBlockEntity)level.getBlockEntity(connectedBlocks.get(shelfPartIndex));
             if (shelfPart != null) {
                 for (int slot = 0; slot < shelfPart.getContainerSize(); slot++) {
                     int inventorySlot = 9 - (connectedBlocks.size() - shelfPartIndex) * shelfPart.getContainerSize() + slot;

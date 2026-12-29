@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#frostbite:misty_logs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "frostbite:misty_planks"
+  }
+}

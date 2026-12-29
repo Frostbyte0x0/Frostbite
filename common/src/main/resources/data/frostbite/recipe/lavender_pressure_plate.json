@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "frostbite:lavender_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "frostbite:lavender_pressure_plate"
+  }
+}

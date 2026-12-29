@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_misty_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frostbite:misty_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "frostbite:misty_shelf"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_misty_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "frostbite:misty_shelf"
+    ]
+  }
+}

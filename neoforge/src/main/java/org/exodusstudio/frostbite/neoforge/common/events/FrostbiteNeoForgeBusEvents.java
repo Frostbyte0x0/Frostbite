@@ -6,10 +6,12 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import org.exodusstudio.frostbite.Frostbite;
 import org.exodusstudio.frostbite.common.registry.AttributeRegistry;
 import org.exodusstudio.frostbite.neoforge.datagen.ModModelProvider;
+import org.exodusstudio.frostbite.neoforge.datagen.ModRecipeProvider;
 
 @EventBusSubscriber(modid = Frostbite.MOD_ID)
 public class FrostbiteNeoForgeBusEvents {
@@ -22,5 +24,10 @@ public class FrostbiteNeoForgeBusEvents {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
         event.addProvider(ModModelProvider::new);
+    }
+
+    @SubscribeEvent
+    public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
+        event.recipe(ModRecipeProvider::new);
     }
 }
