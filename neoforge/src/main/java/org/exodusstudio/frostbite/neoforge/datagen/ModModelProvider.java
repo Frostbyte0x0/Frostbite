@@ -12,7 +12,6 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import org.exodusstudio.frostbite.Frostbite;
 import org.exodusstudio.frostbite.common.registry.BlockRegistry;
 import org.exodusstudio.frostbite.common.registry.ItemRegistry;
 
@@ -25,43 +24,13 @@ public class ModModelProvider extends ModelProvider {
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-//        for (Block b : BlockRegistry.BLOCKS.getEntries().stream().toList().stream().map(h -> h.asOptional().orElseThrow()).collect(Collectors.toSet())) {
-//            if ((
-//                    b.getName().getString().contains("charm") ||
-//                    b.getName().getString().contains("lavender") ||
-//                    b.getName().getString().contains("misty")
-//            )
-//                    && !b.getDescriptionId().contains("leaves")
-//                    && !b.getDescriptionId().contains("sapling")
-//                    && !b.getDescriptionId().equals("block.frostbite.misty_tall_grass")
-//                    && !b.getDescriptionId().equals("block.frostbite.frozen_misty_log")
-//                    && !b.getDescriptionId().equals("block.frostbite.lavender_berries")
-//                    && !b.getDescriptionId().equals("block.frostbite.snowy_misty_grass")
-//                    && !b.getDescriptionId().equals("block.frostbite.lavender_berries_plant")
-//                    && !b.getDescriptionId().equals("block.frostbite.misty_grass")
-//            ) continue;
-//            Frostbite.LOGGER.info(b.getName().getString() + ": " + b.getDescriptionId());
-//            blockModels.family(b);
-//
-//        }
-//
-//        for (Item i : ItemRegistry.ITEMS.getEntries().stream().toList().stream().map(h -> h.asOptional().orElseThrow()).collect(Collectors.toSet())) {
-//            if ((
-//                    i.getDescriptionId().contains("charm") ||
-//                            i.getDescriptionId().contains("lavender") ||
-//                            i.getDescriptionId().contains("misty")
-//            )
-//                    && !i.getDescriptionId().contains("leaves")
-//                    && !i.getDescriptionId().contains("sapling")
-//                    && !i.getDescriptionId().equals("block.frostbite.misty_tall_grass")
-//                    && !i.getDescriptionId().equals("block.frostbite.frozen_misty_log")
-//                    && !i.getDescriptionId().equals("block.frostbite.lavender_berries")
-//                    && !i.getDescriptionId().equals("block.frostbite.snowy_misty_grass")
-//                    && !i.getDescriptionId().equals("block.frostbite.lavender_berries_plant")
-//                    && !i.getDescriptionId().equals("block.frostbite.misty_grass")
-//            ) continue;
-//            itemModels.generateFlatItem(i, ModelTemplates.FLAT_ITEM);
-//        }
+        for (Block b : BlockRegistry.BLOCKS.getEntries().stream().toList().stream().map(h -> h.asOptional().orElseThrow()).collect(Collectors.toSet())) {
+            blockModels.family(b);
+        }
+
+        for (Item i : ItemRegistry.ITEMS.getEntries().stream().toList().stream().map(h -> h.asOptional().orElseThrow()).collect(Collectors.toSet())) {
+            itemModels.generateFlatItem(i, ModelTemplates.FLAT_ITEM);
+        }
 //
 //        blockModels.family(BlockRegistry.MISTY_PLANKS.get())
 //                .fullBlock(BlockRegistry.MISTY_LOG.get(), ModelTemplates.CUBE_COLUMN)

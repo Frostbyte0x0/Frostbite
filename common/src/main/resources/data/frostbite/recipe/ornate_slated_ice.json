@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "frostbite:cobbled_slated_ice_slab"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "frostbite:ornate_slated_ice"
+  }
+}

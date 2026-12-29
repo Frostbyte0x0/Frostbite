@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_slated_snow_TILES": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frostbite:slated_snow_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "frostbite:slated_snow_tile_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_slated_snow_TILES"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "frostbite:slated_snow_tile_stairs"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "frostbite:cobbled_slated_snow",
+  "result": {
+    "id": "frostbite:slated_snow_tile_stairs"
+  }
+}

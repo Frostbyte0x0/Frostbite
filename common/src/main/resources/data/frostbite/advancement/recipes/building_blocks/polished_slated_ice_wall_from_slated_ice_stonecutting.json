@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_slated_ice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frostbite:slated_ice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "frostbite:polished_slated_ice_wall_from_slated_ice_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_slated_ice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "frostbite:polished_slated_ice_wall_from_slated_ice_stonecutting"
+    ]
+  }
+}
