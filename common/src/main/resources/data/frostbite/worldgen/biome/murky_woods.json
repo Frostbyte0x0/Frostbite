@@ -1,10 +1,4 @@
 {
-  "attributes": {
-    "minecraft:visual/fog_color": "#496ab8",
-    "minecraft:visual/fog_start_distance": -50,
-    "minecraft:visual/fog_end_distance": 100,
-    "minecraft:visual/sky_fog_end_distance": 0
-  },
   "temperature_modifier": "frozen",
   "carvers": [
     "minecraft:cave",
@@ -89,11 +83,20 @@
   "has_precipitation": false,
   "temperature": -0.5,
   "attributes": {
+    "minecraft:visual/fog_color": "#496ab8",
+    "minecraft:visual/fog_start_distance": -50,
+    "minecraft:visual/fog_end_distance": 100,
+    "minecraft:visual/sky_fog_end_distance": 0,
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
         "spawns_by_category": {
           "ambient": [
+            {
+              "type": "minecraft:fox",
+              "count": 5,
+              "weight": 40
+            },
             {
               "type": "frostbite:boar",
               "count": 4,

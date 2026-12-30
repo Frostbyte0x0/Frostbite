@@ -3,6 +3,7 @@ package org.exodusstudio.frostbite.common.util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
@@ -22,23 +23,25 @@ public class TemperatureManager {
     public static final float MAX_TEMP = 20f;
     public static final float MIN_TEMP = -60f;
     public static final float INNER_TEMP_DIFFERENCE = 10;
-    private static final Map<String, Float> tempsPerBlock = new HashMap<>();
+    private static final Map<String, Float> BLOCK_TEMPERATURES = new HashMap<>();
+    private static final Map<String, Float> EXTRA_ENTITIES = new HashMap<>();
 
     static {
         MIN_INNER_TEMP = MIN_TEMP + INNER_TEMP_DIFFERENCE;
-        tempsPerBlock.put("lava", 2f);
-        tempsPerBlock.put("torch", 0.5f);
-        tempsPerBlock.put("wall_torch", 1f);
-        tempsPerBlock.put("lantern", 1f);
-        tempsPerBlock.put("soul_lantern", 1f);
-        tempsPerBlock.put("campfire", 5f);
-        tempsPerBlock.put("soul_campfire", 5f);
-        tempsPerBlock.put("brazier", 5f);
-        tempsPerBlock.put("soul_brazier", 5f);
-        tempsPerBlock.put("fire", 2f);
-        tempsPerBlock.put("furnace", 1.5f);
-        tempsPerBlock.put("blast_furnace", 1.5f);
-        tempsPerBlock.put("smoker", 1.5f);
+        BLOCK_TEMPERATURES.put("lava", 2f);
+        BLOCK_TEMPERATURES.put("torch", 0.5f);
+        BLOCK_TEMPERATURES.put("wall_torch", 1f);
+        BLOCK_TEMPERATURES.put("lantern", 1f);
+        BLOCK_TEMPERATURES.put("soul_lantern", 1f);
+        BLOCK_TEMPERATURES.put("campfire", 5f);
+        BLOCK_TEMPERATURES.put("soul_campfire", 5f);
+        BLOCK_TEMPERATURES.put("brazier", 5f);
+        BLOCK_TEMPERATURES.put("soul_brazier", 5f);
+        BLOCK_TEMPERATURES.put("fire", 2f);
+        BLOCK_TEMPERATURES.put("furnace", 1.5f);
+        BLOCK_TEMPERATURES.put("blast_furnace", 1.5f);
+        BLOCK_TEMPERATURES.put("smoker", 1.5f);
+        EXTRA_ENTITIES.put(EntityTypes.FOX.getDescriptionId(), 3f);
     }
 
     public static void updateEntityTemperature(LivingEntity entity) {
@@ -84,6 +87,10 @@ public class TemperatureManager {
                 tempEntity.tickAttributes();
             }
 
+            if (EXTRA_ENTITIES.containsKey(entity.typeHolder().value().getDescriptionId())) {
+                outerTemperature += EXTRA_ENTITIES.get(entity.typeHolder().value().getDescriptionId());
+            }
+
             innerTemperature = Math.round(innerTemperature * 100f) / 100f;
             outerTemperature = Math.round(outerTemperature * 100f) / 100f;
             ((TE) entity).setInnerTemp(innerTemperature);
@@ -108,10 +115,10 @@ public class TemperatureManager {
         for (BlockPos pos : Util.getBlockPositionsInAABB(aabb)) {
             String blockName = entity.level().getBlockState(pos).getBlock().toString().replace("Block{minecraft:", "").replace("}", "");
             String blockNameFrostbite = entity.level().getBlockState(pos).getBlock().toString().replace("Block{frostbite:", "").replace("}", "");
-            if (tempsPerBlock.containsKey(blockName)) {
-                temp[0] += (float) (tempsPerBlock.get(blockName) / (0.5 + entity.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)));
-            } else if (tempsPerBlock.containsKey(blockNameFrostbite)) {
-                temp[0] += (float) (tempsPerBlock.get(blockNameFrostbite) / (0.5 + entity.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)));
+            if (BLOCK_TEMPERATURES.containsKey(blockName)) {
+                temp[0] += (float) (BLOCK_TEMPERATURES.get(blockName) / (0.5 + entity.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)));
+            } else if (BLOCK_TEMPERATURES.containsKey(blockNameFrostbite)) {
+                temp[0] += (float) (BLOCK_TEMPERATURES.get(blockNameFrostbite) / (0.5 + entity.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)));
             }
         }
 

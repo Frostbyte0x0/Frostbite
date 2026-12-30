@@ -10,6 +10,11 @@
         "spawns_by_category": {
           "ambient": [
             {
+              "type": "minecraft:fox",
+              "count": 5,
+              "weight": 40
+            },
+            {
               "type": "frostbite:boar",
               "count": 5,
               "weight": 40
