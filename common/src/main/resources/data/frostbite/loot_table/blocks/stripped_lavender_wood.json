@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "frostbite:stripped_lavender_wood"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "frostbite:blocks/stripped_lavender_wood"
+}

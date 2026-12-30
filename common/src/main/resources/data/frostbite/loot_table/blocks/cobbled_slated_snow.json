@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "frostbite:cobbled_slated_snow"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "frostbite:blocks/cobbled_slated_snow"
+}

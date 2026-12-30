@@ -2,18 +2,17 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "condition": {
         "type": "minecraft:survives_explosion"
       },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "frostbite:slated_ice_tile_slab"
+          "name": "frostbite:slated_ice_tile_stairs"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
-  "random_sequence": "frostbite:blocks/slated_ice_tile_slab"
+  "random_sequence": "frostbite:blocks/slated_ice_tile_stairs"
 }

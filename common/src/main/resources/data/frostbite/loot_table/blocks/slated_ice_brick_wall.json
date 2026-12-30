@@ -2,7 +2,6 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "condition": {
         "type": "minecraft:survives_explosion"
       },
@@ -12,7 +11,7 @@
           "name": "frostbite:slated_ice_brick_wall"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "frostbite:blocks/slated_ice_brick_wall"
