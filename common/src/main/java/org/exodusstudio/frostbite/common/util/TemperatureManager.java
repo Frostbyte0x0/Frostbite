@@ -42,6 +42,7 @@ public class TemperatureManager {
         BLOCK_TEMPERATURES.put("blast_furnace", 1.5f);
         BLOCK_TEMPERATURES.put("smoker", 1.5f);
         EXTRA_ENTITIES.put(EntityTypes.FOX.getDescriptionId(), 3f);
+        EXTRA_ENTITIES.put(EntityTypes.RABBIT.getDescriptionId(), 3f);
     }
 
     public static void updateEntityTemperature(LivingEntity entity) {

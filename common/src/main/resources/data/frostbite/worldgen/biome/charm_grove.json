@@ -100,8 +100,13 @@
         "spawns_by_category": {
           "ambient": [
             {
+              "type": "minecraft:rabbit",
+              "count": 3,
+              "weight": 40
+            },
+            {
               "type": "minecraft:fox",
-              "count": 5,
+              "count": 3,
               "weight": 40
             },
             {
