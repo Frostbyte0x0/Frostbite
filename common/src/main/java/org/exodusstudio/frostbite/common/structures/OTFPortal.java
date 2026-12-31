@@ -4,14 +4,13 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.*;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
@@ -20,11 +19,12 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -32,10 +32,12 @@ import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import org.exodusstudio.frostbite.Frostbite;
 import org.exodusstudio.frostbite.common.registry.StructureRegistry;
 import org.exodusstudio.frostbite.common.util.Util;
 import org.exodusstudio.frostbite.common.util.helpers.DataHelper;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -61,6 +63,8 @@ public class OTFPortal extends Structure {
     private final DimensionPadding dimensionPadding;
     private final LiquidSettings liquidSettings;
 
+
+
     public OTFPortal(Structure.StructureSettings config,
                          Holder<StructureTemplatePool> startPool,
                          Optional<Identifier> startJigsawName,
@@ -82,34 +86,30 @@ public class OTFPortal extends Structure {
         this.liquidSettings = liquidSettings;
     }
 
-    private static boolean extraSpawningChecks(Structure.GenerationContext context) {
-        float dist = Mth.sqrt((float) context.chunkPos().getWorldPosition().distToCenterSqr(0, 0, 0));
-//        return false;
-        return DataHelper.getBoolean(Util.getLevel(Level.OVERWORLD).orElseThrow(), "can_spawn_otf") && dist > 1000;
-    }
-
-    @Override
-    public void afterPlace(WorldGenLevel level, StructureManager structureManager, ChunkGenerator chunkGenerator, RandomSource random, BoundingBox boundingBox, ChunkPos chunkPos, PiecesContainer pieces) {
-        Optional<Level> l = Util.getLevel(Level.OVERWORLD);
-        if (l.isEmpty()) throw new IllegalStateException("Frostbite level can't be accessed");
-        DataHelper.setData(l.get(), "can_spawn_otf", false);
-        super.afterPlace(level, structureManager, chunkGenerator, random, boundingBox, chunkPos, pieces);
-        DataHelper.setData(level.getLevel(), "overworld_spawn_point", pieces.calculateBoundingBox().getCenter());
-    }
-
     @Override
     public StructureStart generate(Holder<Structure> structure, ResourceKey<Level> level, HolderGetter.Provider registryAccess, ChunkGenerator chunkGenerator, BiomeSource biomeSource, Climate.Sampler climateSampler, RandomState randomState, StructureTemplateManager structureTemplateManager, long seed, ChunkPos chunkPos, LevelHeightAccessor heightAccessor, Predicate<Holder<Biome>> validBiome) {
-        StructureStart structureStart = super.generate(structure, level, registryAccess, chunkGenerator, biomeSource, climateSampler, randomState, structureTemplateManager, seed, chunkPos, heightAccessor, validBiome);
+        StructureStart structureStart = null;
 
+        GenerationContext context = new GenerationContext(registryAccess, chunkGenerator, biomeSource, climateSampler, randomState, structureTemplateManager, seed, chunkPos, heightAccessor, validBiome);
+        Optional<GenerationStub> generation = this.findValidGenerationPoint(context);
+        if (generation.isPresent()) {
+            StructurePiecesBuilder builder = generation.get().getPiecesBuilder();
+            PiecesContainer pieces = builder.build();
+            if (pieces != null) {
+                structureStart = new StructureStart(this, chunkPos, 0, pieces);
+            }
+        }
+
+        Frostbite.LOGGER.info("Trying to generate: " + (structureStart == null));
         if (structureStart != null) {
             structureStart.getPieces().forEach(p -> {
-                p.setOrientation(Direction.EAST);
+//                p.setOrientation(Direction.EAST);
                 p.move(0, -4, 0);
             });
+            Frostbite.LOGGER.info("Generated! : " + structureStart.getPieces().getFirst().getLocatorPosition());
             Optional<Level> l = Util.getLevel(Level.OVERWORLD);
-            if (l.isEmpty()) throw new IllegalStateException("Frostbite level can't be accessed");
+            if (l.isEmpty()) throw new IllegalStateException("Overworld level can't be accessed");
             DataHelper.setData(l.get(), "overworld_spawn_point", structureStart.getPieces().getFirst().getLocatorPosition());
-            DataHelper.setData(l.get(), "can_spawn_otf", false);
             return structureStart;
         }
         return null;
@@ -117,27 +117,60 @@ public class OTFPortal extends Structure {
 
     @Override
     public Optional<Structure.GenerationStub> findGenerationPoint(Structure.GenerationContext context) {
-        if (!OTFPortal.extraSpawningChecks(context)) {
-            return Optional.empty();
-        }
+//        if (!OTFPortal.extraSpawningChecks(context)) {
+//            return Optional.empty();
+//        }
+//
+//        int startY = this.startHeight.sample(context.random(), VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor()));
+//
+//        ChunkPos chunkPos = context.chunkPos();
+//
+//        return JigsawPlacement.addPieces(
+//                context,
+//                this.startPool,
+//                this.startJigsawName,
+//                this.size,
+//                blockPos,
+//                false,
+//                this.projectStartToHeightmap,
+//                this.maxDistanceFromCenter,
+//                PoolAliasLookup.EMPTY,
+//                this.dimensionPadding,
+//                this.liquidSettings);
 
-        int startY = this.startHeight.sample(context.random(), VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor()));
 
-        ChunkPos chunkPos = context.chunkPos();
-        BlockPos blockPos = new BlockPos(chunkPos.getMinBlockX(), startY, chunkPos.getMinBlockZ());
+        ChunkPos currentChunk = context.chunkPos();
 
-        return JigsawPlacement.addPieces(
-                context,
-                this.startPool,
-                this.startJigsawName,
-                this.size,
-                blockPos,
-                false,
-                this.projectStartToHeightmap,
-                this.maxDistanceFromCenter,
-                PoolAliasLookup.EMPTY,
-                this.dimensionPadding,
-                this.liquidSettings);
+//        if (!currentChunk.equals(structurePos)) {
+//            return Optional.empty();
+//        }
+
+        BlockPos blockPos = new BlockPos(
+                currentChunk.getMinBlockX(),
+                this.startHeight.sample(context.random(), VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor())),
+                currentChunk.getMinBlockZ());
+
+        Frostbite.LOGGER.info("Found generation point: " + blockPos);
+
+        Optional<Structure.GenerationStub> stub = onTopOfChunkCenterWithoutBiomeCheck(context, Heightmap.Types.WORLD_SURFACE_WG, b -> {
+            List<StructurePiece> pieces = JigsawPlacement.addPieces(
+                    context,
+                    this.startPool,
+                    this.startJigsawName,
+                    this.size,
+                    blockPos,
+                    false,
+                    this.projectStartToHeightmap,
+                    this.maxDistanceFromCenter,
+                    PoolAliasLookup.EMPTY,
+                    this.dimensionPadding,
+                    this.liquidSettings).orElseThrow().getPiecesBuilder().build().pieces();
+            for (StructurePiece piece : pieces) {
+                b.addPiece(piece);
+            }
+        });
+
+        return stub;
     }
 
     @Override

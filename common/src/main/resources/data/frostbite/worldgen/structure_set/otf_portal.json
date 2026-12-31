@@ -6,9 +6,9 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
+    "type": "frostbite:otf",
     "salt": 12280,
-    "spacing": 2,
-    "separation": 0
+    "min_chunks": 32,
+    "max_chunks": 96
   }
 }

@@ -8,6 +8,7 @@
     "ArmorSlotMixin",
     "AttachmentHolderMixin",
     "BiomeMixin",
+    "ChunkGeneratorMixin",
     "CraftingMenuMixin",
     "EntityMixin",
     "EnvironmentAttributeSystemMixin",

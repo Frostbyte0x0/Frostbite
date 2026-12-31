@@ -136,3 +136,5 @@ accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScr
 
 accessible method net/minecraft/world/level/levelgen/feature/VegetationPatchFeature distributeVegetation (Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/util/RandomSource;Ljava/util/Set;)V
 extendable method net/minecraft/world/level/levelgen/feature/VegetationPatchFeature distributeVegetation (Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/util/RandomSource;Ljava/util/Set;)V
+
+accessible field net/minecraft/world/level/chunk/ChunkGeneratorStructureState biomeSource Lnet/minecraft/world/level/biome/BiomeSource;
